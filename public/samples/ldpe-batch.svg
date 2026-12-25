@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <rect width="320" height="200" fill="#F4F5F3"/>
+  <rect x="16" y="16" width="288" height="168" stroke="#18221D" stroke-width="1.5" fill="#FFFFFF"/>
+  <path d="M40 132h240M40 100h240M40 68h240" stroke="#D8DDD9" stroke-width="1"/>
+  <rect x="44" y="44" width="68" height="68" stroke="#0F5132" stroke-width="2" fill="#EBF5EF"/>
+  <text x="78" y="85" text-anchor="middle" font-family="ui-monospace,monospace" font-size="22" font-weight="700" fill="#0F5132">04</text>
+  <text x="130" y="72" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#0A0A0A">LDPE FILM</text>
+  <text x="130" y="96" font-family="ui-monospace,monospace" font-size="12" fill="#4B5550">LOW-DENSITY POLYETHYLENE</text>
+  <text x="44" y="156" font-family="ui-monospace,monospace" font-size="11" fill="#0F5132">DRY FILM BALE · PELLET READY · CO2e 1.5x</text>
+</svg>

@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SIKLUS-TRACE — Platform Ketertelusuran Material Ekonomi Sirkular Digital
 
-## Getting Started
+Purwarupa web full-stack **SIKLUS-TRACE** berbasis Next.js (App Router), TypeScript, Tailwind CSS, Web Crypto API (SHA-256), dan Supabase PostgreSQL (dengan *local JSON/in-memory seed fallback* otomatis apabila environment Supabase belum disetel).
 
-First, run the development server:
+## 5 Entitas Skema Data
+
+1. `waste_units` (`id`, `name`, `unit_type`, `city`, `lat`, `lng`, `pic_contact`)
+2. `material_batches` (`batch_id`, `unit_id`, `material_type`, `grade`, `weight_kg`, `photo_url`, `status`, `created_at`)
+3. `passport_events` (`event_id`, `batch_id`, `actor_role`, `action_type`, `timestamp`, `prev_hash`, `current_hash`)
+4. `buyer_demands` (`demand_id`, `industry_id`, `material_type`, `min_grade`, `target_weight_kg`, `max_price_per_kg`)
+5. `match_transactions` (`match_id`, `batch_id`, `demand_id`, `match_score`, `agreed_price`, `verified_at`)
+
+Skema SQL siap pakai untuk Supabase tersedia di `supabase/schema.sql`.
+
+## 4 Modul Utama
+
+1. **Dashboard Rantai Pasok Hijau (`/`)** — KPI total tonase terkelola, *diversion rate*, estimasi reduksi emisi CO2e (`1,5 ton CO2e/ton plastik`), grafik ringkas per jenis material, sebaran 5 tahap status, dan tombol ekspor **CSV** & **PDF**.
+2. **Input Batch & QR Digital Material Passport (`/input-batch`)** — Formulir input batch baru TPS3R yang langsung menerbitkan QR Code unik (< 1 detik) dan membuat *genesis event* ber-hash SHA-256 menggunakan Web Crypto API.
+3. **Traceability & Tamper Detection Test (`/passport` & `/passport/[batchId]`)** — Timeline 5 status (`Terkumpul → Terpilah → Terverifikasi → Dikirim → Diterima Industri`), tautan kriptografis `prev_hash → current_hash`, tombol **Verifikasi Integritas Rantai**, dan tombol **Simulasikan Tamper (Ubah 1 Karakter Data)** beserta pemulihan data asli.
+4. **Smart Matching B2B (`/matching`)** — Mesin pencocokan multi-kriteria (jenis material 35%, grade mutu 25%, volume/agregasi 20%, jarak Haversine 20%), rekomendasi agregasi multi-TPS3R, dan konfirmasi transaksi ke `match_transactions`.
+
+## Menjalankan Secara Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`. Tanpa file `.env.local`, aplikasi otomatis aktif dengan data seed 5 batch (`B2026-001` s.d. `B2026-005` dari TPS3R Sutorejo, TPS3R Keputih, BS Induk Surabaya, TPS3R Tambakkemerakan, dan TPS3R Medokan Semampir) serta 2 kebutuhan pembeli industri (**PT Siklus Karya Global / Robries** dan **Mitra Daur Ulang Jatim**).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mengaktifkan Supabase PostgreSQL (Opsional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Jalankan `supabase/schema.sql` pada Supabase SQL Editor.
+2. Salin `.env.example` menjadi `.env.local` lalu isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` (atau `SUPABASE_SERVICE_ROLE_KEY`).
+3. Mulai ulang server — data seed otomatis diisikan jika tabel masih kosong.
