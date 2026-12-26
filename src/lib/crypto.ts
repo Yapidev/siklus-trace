@@ -24,6 +24,15 @@ export async function sha256Hex(input: string): Promise<string> {
 }
 
 /**
+ * Normalizes timestamps (e.g. PostgreSQL TIMESTAMPTZ "+00:00" vs JS ".000Z")
+ * to canonical ISO-8601 UTC string so SHA-256 hashes match identically across DBs.
+ */
+export function canonicalTimestamp(iso: string): string {
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? iso : new Date(ms).toISOString();
+}
+
+/**
  * Canonical genesis payload binds immutable batch core attributes (unit_id, material_type,
  * grade, weight_kg) with genesis event attributes so any 1-char tamper in batch OR event breaks SHA-256.
  */
@@ -47,7 +56,7 @@ export function buildGenesisPayload(
     String(batch.weight_kg),
     event.actor_role,
     event.action_type,
-    event.timestamp,
+    canonicalTimestamp(event.timestamp),
     event.prev_hash,
   ].join("|");
 }
@@ -67,7 +76,7 @@ export function buildSubsequentEventPayload(
     event.batch_id,
     event.actor_role,
     event.action_type,
-    event.timestamp,
+    canonicalTimestamp(event.timestamp),
     event.prev_hash,
   ].join("|");
 }
