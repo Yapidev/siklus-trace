@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Download } from "lucide-react";
+import { toast } from "sonner";
 
 interface QrCodeDisplayProps {
   value: string;
@@ -47,6 +48,7 @@ export function QrCodeDisplay({
     link.href = dataUrl;
     link.download = `SIKLUS-TRACE-QR-${batchId}.png`;
     link.click();
+    toast.success(`QR Code ${batchId} berhasil diunduh.`);
   }
 
   return (
@@ -62,6 +64,8 @@ export function QrCodeDisplay({
             alt={`QR Code Digital Material Passport ${batchId}`}
             width={size}
             height={size}
+            loading="lazy"
+            decoding="async"
             className="block rounded-[4px]"
           />
         ) : (

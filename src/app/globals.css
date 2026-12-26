@@ -225,3 +225,59 @@ select:disabled {
   box-shadow: var(--card-shadow);
   border: var(--card-border);
 }
+
+/* Leaflet Supply Chain Map Styling */
+.siklus-leaflet-map .leaflet-container {
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: var(--bg-muted);
+}
+
+.siklus-leaflet-map .siklus-map-icon {
+  background: transparent;
+  border: none;
+}
+
+.dark .siklus-leaflet-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.92) saturate(0.6);
+}
+
+.siklus-leaflet-map .leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px -4px rgba(16, 32, 22, 0.18);
+  border: 1px solid #e3ebe6;
+}
+
+.siklus-leaflet-map .leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.siklus-leaflet-map .siklus-route-label {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #d2ddd6;
+  color: #18241d;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(16, 32, 22, 0.12);
+}
+
+.siklus-leaflet-map .siklus-route-label-active {
+  background: #15803d;
+  border-color: #14532d;
+  color: #ffffff;
+}
+
+.siklus-leaflet-map .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.dark .siklus-leaflet-map .leaflet-control-attribution {
+  background: rgba(22, 32, 26, 0.85);
+  color: #93a69b;
+}
+
+.dark .siklus-leaflet-map .leaflet-control-attribution a {
+  color: #86efac;
+}

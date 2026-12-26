@@ -17,6 +17,8 @@ import {
   Sun,
   X,
 } from "lucide-react";
+import { Toaster, toast } from "sonner";
+import { ConfirmDialog } from "./ui/confirm-dialog";
 
 interface NavItem {
   href: string;
@@ -88,7 +90,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
-  const [resetNotice, setResetNotice] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{
     label: string;
     top: number;
@@ -123,19 +124,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   async function handleResetSeed() {
     setResetting(true);
-    setResetNotice(null);
     try {
       const res = await fetch("/api/reset", { method: "POST" });
       if (!res.ok) throw new Error("Gagal mereset data.");
       setConfirmReset(false);
-      setResetNotice("Data awal dipulihkan.");
+      toast.success("Data awal dipulihkan", {
+        description: "5 batch seed (B2026-001 s.d. B2026-005) & 2 kebutuhan industri aktif kembali.",
+      });
       router.refresh();
       window.dispatchEvent(
         new CustomEvent("siklus:data-updated", { detail: { reset: true } })
       );
-      setTimeout(() => setResetNotice(null), 3500);
     } catch {
-      setResetNotice("Gagal mereset data.");
+      toast.error("Gagal mereset data seed. Coba ulangi.");
     } finally {
       setResetting(false);
     }
@@ -284,49 +285,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
               </button>
 
-              {!confirmReset ? (
-                <button
-                  type="button"
-                  onClick={() => setConfirmReset(true)}
-                  className="modern-focus flex h-9 w-full items-center gap-2.5 rounded-[8px] px-3 text-[12.5px] font-medium text-text-secondary hover:bg-hover hover:text-text-primary transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="h-4 w-4 shrink-0" strokeWidth={1.85} />
-                  <span>Reset Data Seed</span>
-                </button>
-              ) : (
-                <div className="rounded-[10px] border border-border-input bg-hover p-3 space-y-2">
-                  <p className="text-[12px] leading-snug text-text-primary">
-                    Pulihkan 5 batch awal (B2026-001 s.d. 005)?
-                  </p>
-                  <div className="flex gap-1.5">
-                    <button
-                      type="button"
-                      disabled={resetting}
-                      onClick={handleResetSeed}
-                      className="flex-1 h-8 rounded-[6px] bg-primary text-[12px] font-medium text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer"
-                    >
-                      {resetting ? "Memulihkan..." : "Ya, Reset"}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={resetting}
-                      onClick={() => setConfirmReset(false)}
-                      className="h-8 px-2.5 rounded-[6px] border border-border-input bg-surface text-[12px] font-medium text-text-primary hover:bg-muted cursor-pointer"
-                    >
-                      Batal
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {resetNotice ? (
-                <p
-                  role="status"
-                  className="px-3 text-[12px] font-medium text-primary-ink"
-                >
-                  {resetNotice}
-                </p>
-              ) : null}
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                className="modern-focus flex h-9 w-full items-center gap-2.5 rounded-[8px] px-3 text-[12.5px] font-medium text-text-secondary hover:bg-hover hover:text-text-primary transition-colors cursor-pointer"
+              >
+                <RotateCcw className="h-4 w-4 shrink-0" strokeWidth={1.85} />
+                <span>Reset Data Seed</span>
+              </button>
             </>
           ) : (
             <div className="flex flex-col items-center gap-1.5">
@@ -355,7 +321,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => {
                   hideTooltip();
-                  setSidebarCollapsed(false);
                   setConfirmReset(true);
                 }}
                 onMouseEnter={(e) => showTooltip(e, "Reset Data Seed")}
@@ -442,6 +407,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {tooltip.label}
         </div>
       ) : null}
+
+      {/* Global Reset Confirmation Modal */}
+      <ConfirmDialog
+        open={confirmReset}
+        title="Reset Data Seed?"
+        description="Seluruh perubahan batch baru, status tambahan, dan transaksi uji akan dikembalikan ke 5 batch awal (B2026-001 s.d. B2026-005) serta 2 kebutuhan industri."
+        confirmLabel="Ya, Reset Data"
+        cancelLabel="Batal"
+        variant="danger"
+        busy={resetting}
+        onConfirm={handleResetSeed}
+        onCancel={() => setConfirmReset(false)}
+      />
+
+      {/* Global Toast Notifications */}
+      <Toaster
+        theme={darkMode ? "dark" : "light"}
+        position="bottom-right"
+        richColors
+        closeButton
+        toastOptions={{
+          style: {
+            fontFamily: "var(--font-plus-jakarta), sans-serif",
+          },
+        }}
+      />
     </div>
   );
 }

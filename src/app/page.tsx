@@ -42,5 +42,16 @@ export default async function DashboardPage() {
 
   const metrics = computeDashboardMetrics(state, storageMode);
 
-  return <DashboardClient initialData={{ metrics, batches, tampers }} />;
+  return (
+    <DashboardClient
+      initialData={{
+        metrics,
+        batches,
+        units: state.waste_units,
+        demands: state.buyer_demands,
+        transactions: state.match_transactions,
+        tampers,
+      }}
+    />
+  );
 }

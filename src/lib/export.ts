@@ -1,4 +1,10 @@
 import { formatDateShortID, formatNumberID } from "./format";
+import {
+  CO2E_METHODOLOGY_NOTE,
+  SURABAYA_BASELINE_ITEMS,
+  SURABAYA_BASELINE_SOURCE,
+  SURABAYA_BASELINE_SUMMARY,
+} from "./reference";
 import type { DashboardMetrics, EnrichedBatch } from "./types";
 
 function escapeCsv(value: string | number): string {
@@ -23,16 +29,20 @@ export function exportDashboardCsv(
     ["Total Berat Terkelola", String(metrics.total_weight_kg), "kg"],
     ["Diversion Rate (Teralihkan dari TPA)", String(metrics.diversion_rate_pct), "%"],
     [
-      "Estimasi Reduksi Emisi CO2e (1.5 ton/ton plastik)",
+      "Estimasi Reduksi Emisi CO2e",
       String(metrics.co2e_reduction_ton),
       "ton CO2e",
     ],
+    ["Metodologi Faktor Emisi CO2e", CO2E_METHODOLOGY_NOTE, "referensi"],
     ["Jumlah Batch Aktif", String(metrics.total_batches), "batch"],
     [
       "Transaksi B2B Terverifikasi",
       String(metrics.verified_transactions_count),
       "transaksi",
     ],
+    [],
+    [`KONTEKS BASELINE SURABAYA (${SURABAYA_BASELINE_SOURCE})`, "NILAI", "DETAIL"],
+    ...SURABAYA_BASELINE_ITEMS.map((item) => [item.label, item.value, item.detail]),
     [],
     [
       "batch_id",
@@ -133,23 +143,39 @@ export async function exportDashboardPdf(
       [
         `${formatNumberID(metrics.total_tonnage, 2)} ton (${formatNumberID(metrics.total_weight_kg, 0)} kg)`,
         `${formatNumberID(metrics.diversion_rate_pct, 1)}% (${formatNumberID(metrics.diverted_weight_kg, 0)} kg teralihkan)`,
-        `${formatNumberID(metrics.co2e_reduction_ton, 2)} ton CO2e (1,5 ton/ton plastik)`,
+        `${formatNumberID(metrics.co2e_reduction_ton, 2)} ton CO2e (1,5 tCO2e/ton plastik)`,
         `${metrics.total_batches} batch (${metrics.active_units_count} unit TPS3R/BSI)`,
         `${metrics.verified_transactions_count} transaksi`,
       ],
     ],
   });
 
-  // Breakdown by material
-  const afterKpiY =
+  // Methodology & Surabaya baseline notes beneath KPI table
+  const afterKpiTableY =
     (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable
-      ?.finalY ?? 62;
+      ?.finalY ?? 58;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
+  doc.setTextColor(70, 86, 77);
+  const methodologyLines = doc.splitTextToSize(
+    `Metodologi CO2e: ${CO2E_METHODOLOGY_NOTE}`,
+    269
+  );
+  doc.text(methodologyLines, 14, afterKpiTableY + 5);
+
+  const baselineNoteY = afterKpiTableY + 5 + methodologyLines.length * 3.5;
+  const baselineLines = doc.splitTextToSize(SURABAYA_BASELINE_SUMMARY, 269);
+  doc.text(baselineLines, 14, baselineNoteY + 1.5);
+
+  // Breakdown by material
+  const afterKpiY = baselineNoteY + 1.5 + baselineLines.length * 3.5;
+  doc.setTextColor(12, 18, 15);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.text("2. Distribusi per Jenis Material", 14, afterKpiY + 9);
+  doc.text("2. Distribusi per Jenis Material", 14, afterKpiY + 7);
 
   autoTable(doc, {
-    startY: afterKpiY + 12,
+    startY: afterKpiY + 10,
     theme: "grid",
     headStyles: {
       fillColor: [239, 242, 238],

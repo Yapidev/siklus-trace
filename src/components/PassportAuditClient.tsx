@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
@@ -15,8 +16,21 @@ import {
   ShieldCheck,
   XCircle,
 } from "lucide-react";
-import { QrCodeDisplay } from "./QrCodeDisplay";
+import { toast } from "sonner";
 import { GradeBadge, StatusBadge } from "./StatusBadge";
+
+const QrCodeDisplay = dynamic(
+  () => import("./QrCodeDisplay").then((m) => m.QrCodeDisplay),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="h-[156px] w-[156px] animate-pulse rounded-[12px] border border-border-subtle bg-muted"
+        aria-label="Memuat QR Code"
+      />
+    ),
+  }
+);
 import { Button, inputClassName } from "./ui/button";
 import { CardHeader, ModernCard } from "./ui/card";
 import { verifyBatchChain } from "@/lib/crypto";
@@ -114,10 +128,20 @@ export function PassportAuditClient({
           ? `Verifikasi Web Crypto API selesai (${clientReport.duration_ms} ms) — seluruh ${clientReport.total_events} hash SHA-256 cocok.`
           : `Audit Web Crypto API menemukan ketidakcocokan pada blok #${(clientReport.first_broken_index ?? 0) + 1} (${clientReport.duration_ms} ms).`
       );
+      if (clientReport.is_valid) {
+        toast.success("Rantai integritas terverifikasi", {
+          description: `${clientReport.total_events} blok SHA-256 cocok (${clientReport.duration_ms} ms).`,
+        });
+      } else {
+        toast.error("Manipulasi data terdeteksi!", {
+          description: `Ketidakcocokan pada blok #${(clientReport.first_broken_index ?? 0) + 1} (${clientReport.duration_ms} ms).`,
+        });
+      }
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Gagal memverifikasi integritas."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Gagal memverifikasi integritas.";
+      setActionError(msg);
+      toast.error(msg);
     } finally {
       setBusyAction(null);
     }
@@ -157,11 +181,15 @@ export function PassportAuditClient({
       setLastAuditNote(
         `1 karakter data diubah tanpa memperbarui hash — terdeteksi dalam ${clientReport.duration_ms} ms.`
       );
+      toast.error("Simulasi Tamper aktif — hash tidak cocok!", {
+        description: `Manipulasi 1 karakter terdeteksi dalam ${clientReport.duration_ms} ms.`,
+      });
       window.dispatchEvent(new CustomEvent("siklus:data-updated"));
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Gagal mensimulasikan tamper."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Gagal mensimulasikan tamper.";
+      setActionError(msg);
+      toast.error(msg);
     } finally {
       setBusyAction(null);
     }
@@ -200,11 +228,15 @@ export function PassportAuditClient({
       setLastAuditNote(
         `Data asli dipulihkan — seluruh ${clientReport.total_events} blok kembali valid (${clientReport.duration_ms} ms).`
       );
+      toast.success("Data asli dipulihkan", {
+        description: `Seluruh ${clientReport.total_events} blok SHA-256 kembali valid (${clientReport.duration_ms} ms).`,
+      });
       window.dispatchEvent(new CustomEvent("siklus:data-updated"));
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Gagal memulihkan data asli."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Gagal memulihkan data asli.";
+      setActionError(msg);
+      toast.error(msg);
     } finally {
       setBusyAction(null);
     }
@@ -242,11 +274,15 @@ export function PassportAuditClient({
       setLastAuditNote(
         `Tahap "${json.batch.status}" tercatat dengan SHA-256 baru.`
       );
+      toast.success(`Tahap "${json.batch.status}" tercatat`, {
+        description: "Rantai hash SHA-256 diperbarui.",
+      });
       window.dispatchEvent(new CustomEvent("siklus:data-updated"));
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Gagal menambah event baru."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Gagal menambah event baru.";
+      setActionError(msg);
+      toast.error(msg);
     } finally {
       setBusyAction(null);
     }
@@ -448,6 +484,8 @@ export function PassportAuditClient({
               <img
                 src={data.batch.photo_url || "/samples/pet-batch.svg"}
                 alt={`Material ${data.batch.batch_id}`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

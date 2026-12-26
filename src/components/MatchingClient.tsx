@@ -1,7 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   Building2,
@@ -11,6 +12,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { toast } from "sonner";
 import { GradeBadge, StatusBadge } from "./StatusBadge";
 import { Button, inputClassName, labelClassName } from "./ui/button";
 import { CardHeader, ModernCard } from "./ui/card";
@@ -26,6 +28,20 @@ import type {
   MaterialGrade,
   WasteUnit,
 } from "@/lib/types";
+import type { MapMarkerNode, MapRouteLine } from "./SupplyChainMap";
+
+const SupplyChainMap = dynamic(
+  () => import("./SupplyChainMap").then((m) => m.SupplyChainMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="h-[280px] sm:h-[320px] w-full animate-pulse rounded-[10px] border border-border-subtle bg-muted"
+        aria-label="Memuat peta rute matching"
+      />
+    ),
+  }
+);
 
 export interface EnrichedMatchTransaction {
   match_id: string;
@@ -70,10 +86,6 @@ export function MatchingClient({
   );
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
   const [busyKey, setBusyKey] = useState<string | null>(null);
-  const [notice, setNotice] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
 
   const [showAddDemand, setShowAddDemand] = useState(false);
   const [newIndustryId, setNewIndustryId] = useState(
@@ -110,6 +122,62 @@ export function MatchingClient({
     data.matrix[selectedDemandId] ??
     data.matrix[data.demands[0]?.demand_id ?? ""];
 
+  const { matchingNodes, matchingRoutes } = useMemo(() => {
+    if (!activeEntry) return { matchingNodes: [], matchingRoutes: [] };
+
+    const aggBatchIds = new Set(
+      activeEntry.aggregation?.batches.map((b) => b.batch.batch_id) ?? []
+    );
+
+    const nodes: MapMarkerNode[] = [
+      {
+        id: activeEntry.industry.id,
+        name: activeEntry.industry.name,
+        unit_type: "Pembeli Industri",
+        city: activeEntry.industry.city,
+        lat: activeEntry.industry.lat,
+        lng: activeEntry.industry.lng,
+        role: "active-industry",
+        meta: `Target: ${activeEntry.demand.material_type} · ${formatNumberID(activeEntry.demand.target_weight_kg, 0)} kg`,
+        submeta: `Min. Grade ${activeEntry.demand.min_grade} · Maks ${formatCurrencyIDR(activeEntry.demand.max_price_per_kg)}/kg`,
+      },
+    ];
+
+    const routes: MapRouteLine[] = [];
+    const seenUnits = new Set<string>();
+
+    for (const cand of activeEntry.candidates) {
+      const isAgg = aggBatchIds.has(cand.batch.batch_id);
+      if (!seenUnits.has(cand.unit.id)) {
+        seenUnits.add(cand.unit.id);
+        nodes.push({
+          id: cand.unit.id,
+          name: cand.unit.name,
+          unit_type: cand.unit.unit_type,
+          city: cand.unit.city,
+          lat: cand.unit.lat,
+          lng: cand.unit.lng,
+          role: "supplier",
+          highlight: isAgg,
+          meta: `${cand.batch.batch_id} · ${cand.batch.material_type} Grade ${cand.batch.grade} (${formatNumberID(cand.batch.weight_kg, 0)} kg)`,
+          submeta: `Skor ${formatNumberID(cand.match_score, 1)}/100 · Jarak ${cand.breakdown.distance_km} km`,
+          href: `/passport/${cand.batch.batch_id}`,
+          hrefLabel: `Buka Paspor ${cand.batch.batch_id} →`,
+        });
+      }
+
+      routes.push({
+        id: `${activeEntry.demand.demand_id}-${cand.batch.batch_id}`,
+        from: [cand.unit.lat, cand.unit.lng],
+        to: [activeEntry.industry.lat, activeEntry.industry.lng],
+        variant: isAgg ? "aggregation" : "candidate",
+        label: `${cand.breakdown.distance_km} km`,
+      });
+    }
+
+    return { matchingNodes: nodes, matchingRoutes: routes };
+  }, [activeEntry]);
+
   function getPriceValue(candidate: MatchCandidate): number {
     const key = `${candidate.demand.demand_id}:${candidate.batch.batch_id}`;
     if (priceDrafts[key] !== undefined) {
@@ -123,12 +191,11 @@ export function MatchingClient({
     const key = `${candidate.demand.demand_id}:${candidate.batch.batch_id}`;
     const agreedPrice = getPriceValue(candidate);
     if (agreedPrice <= 0) {
-      setNotice({ type: "error", text: "Harga kesepakatan harus lebih dari 0." });
+      toast.error("Harga kesepakatan harus lebih dari 0.");
       return;
     }
 
     setBusyKey(key);
-    setNotice(null);
     try {
       const res = await fetch("/api/matching", {
         method: "POST",
@@ -151,18 +218,15 @@ export function MatchingClient({
       };
       if (!res.ok) throw new Error(json.error || "Gagal konfirmasi transaksi.");
       const txId = json.transactions?.[0]?.match_id ?? "MTX";
-      setNotice({
-        type: "success",
-        text: `Transaksi ${txId} dikonfirmasi: ${candidate.batch.batch_id} → ${candidate.industry.name} @ ${formatCurrencyIDR(agreedPrice)}/kg.`,
+      toast.success(`Transaksi ${txId} dikonfirmasi`, {
+        description: `${candidate.batch.batch_id} → ${candidate.industry.name} @ ${formatCurrencyIDR(agreedPrice)}/kg.`,
       });
       await refreshData();
       window.dispatchEvent(new CustomEvent("siklus:data-updated"));
     } catch (err) {
-      setNotice({
-        type: "error",
-        text:
-          err instanceof Error ? err.message : "Gagal mengonfirmasi transaksi.",
-      });
+      toast.error(
+        err instanceof Error ? err.message : "Gagal mengonfirmasi transaksi."
+      );
     } finally {
       setBusyKey(null);
     }
@@ -170,7 +234,6 @@ export function MatchingClient({
 
   async function handleConfirmAggregation(agg: AggregationRecommendation) {
     setBusyKey(`agg:${agg.demand_id}`);
-    setNotice(null);
     try {
       const items = agg.batches.map((c) => ({
         batch_id: c.batch.batch_id,
@@ -188,18 +251,15 @@ export function MatchingClient({
         error?: string;
       };
       if (!res.ok) throw new Error(json.error || "Gagal konfirmasi agregasi.");
-      setNotice({
-        type: "success",
-        text: `Agregasi ${agg.batches.length} batch (${formatNumberID(agg.combined_weight_kg, 0)} kg) tercatat dalam ${json.transactions?.length ?? agg.batches.length} transaksi.`,
+      toast.success(`Agregasi ${agg.batches.length} batch dikonfirmasi`, {
+        description: `${formatNumberID(agg.combined_weight_kg, 0)} kg tercatat dalam ${json.transactions?.length ?? agg.batches.length} transaksi.`,
       });
       await refreshData();
       window.dispatchEvent(new CustomEvent("siklus:data-updated"));
     } catch (err) {
-      setNotice({
-        type: "error",
-        text:
-          err instanceof Error ? err.message : "Gagal konfirmasi agregasi.",
-      });
+      toast.error(
+        err instanceof Error ? err.message : "Gagal konfirmasi agregasi."
+      );
     } finally {
       setBusyKey(null);
     }
@@ -208,7 +268,6 @@ export function MatchingClient({
   async function handleCreateDemand(e: React.FormEvent) {
     e.preventDefault();
     setBusyKey("create-demand");
-    setNotice(null);
     try {
       const res = await fetch("/api/matching", {
         method: "POST",
@@ -233,17 +292,12 @@ export function MatchingClient({
       }
       setShowAddDemand(false);
       setSelectedDemandId(json.demand.demand_id);
-      setNotice({
-        type: "success",
-        text: `Kebutuhan pembeli ${json.demand.demand_id} ditambahkan.`,
-      });
+      toast.success(`Kebutuhan pembeli ${json.demand.demand_id} ditambahkan.`);
       await refreshData();
     } catch (err) {
-      setNotice({
-        type: "error",
-        text:
-          err instanceof Error ? err.message : "Gagal menambah kebutuhan baru.",
-      });
+      toast.error(
+        err instanceof Error ? err.message : "Gagal menambah kebutuhan baru."
+      );
     } finally {
       setBusyKey(null);
     }
@@ -365,26 +419,6 @@ export function MatchingClient({
             </div>
           </form>
         </ModernCard>
-      ) : null}
-
-      {notice ? (
-        <div
-          role="status"
-          className={`flex items-center justify-between gap-3 rounded-[10px] border px-4 py-3 text-[13px] font-medium ${
-            notice.type === "success"
-              ? "border-primary/25 bg-success-soft text-success-ink"
-              : "border-error/25 bg-error-soft text-error-ink"
-          }`}
-        >
-          <span>{notice.text}</span>
-          <button
-            type="button"
-            onClick={() => setNotice(null)}
-            className="text-[12px] underline shrink-0 cursor-pointer"
-          >
-            Tutup
-          </button>
-        </div>
       ) : null}
 
       {/* Industry Buyer Demand Selector */}
@@ -552,6 +586,32 @@ export function MatchingClient({
                 </Button>
               </div>
             </section>
+          ) : null}
+
+          {/* Interactive Supply Chain Route Map */}
+          {matchingNodes.length > 0 ? (
+            <ModernCard>
+              <CardHeader
+                title={`Peta Rute & Jarak Haversine — ${activeEntry.industry.name}`}
+                action={
+                  <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-text-secondary">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-0.5 w-4 rounded-full bg-primary" />
+                      Rekomendasi Agregasi
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-0.5 w-4 border-t-2 border-dashed border-text-secondary/60" />
+                      Kandidat Lain
+                    </span>
+                  </div>
+                }
+              />
+              <SupplyChainMap
+                nodes={matchingNodes}
+                routes={matchingRoutes}
+                heightClass="h-[280px] sm:h-[320px]"
+              />
+            </ModernCard>
           ) : null}
 
           {/* Ranked Candidates */}

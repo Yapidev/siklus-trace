@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
@@ -10,8 +11,21 @@ import {
   MapPin,
   QrCode,
 } from "lucide-react";
-import { QrCodeDisplay } from "./QrCodeDisplay";
+import { toast } from "sonner";
 import { GradeBadge, StatusBadge } from "./StatusBadge";
+
+const QrCodeDisplay = dynamic(
+  () => import("./QrCodeDisplay").then((m) => m.QrCodeDisplay),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="h-[196px] w-[196px] animate-pulse rounded-[12px] border border-border-subtle bg-muted"
+        aria-label="Memuat QR Code"
+      />
+    ),
+  }
+);
 import { Button, inputClassName, labelClassName } from "./ui/button";
 import { CardHeader, ModernCard } from "./ui/card";
 import {
@@ -127,7 +141,9 @@ export function InputBatchClient({
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
-      setError("Ukuran foto maksimal 2 MB.");
+      const msg = "Ukuran foto maksimal 2 MB.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
     const reader = new FileReader();
@@ -220,12 +236,17 @@ export function InputBatchClient({
           payload.genesis_event.current_hash === clientGenesisHash,
       });
 
+      toast.success(`Batch ${payload.batch.batch_id} & QR diterbitkan`, {
+        description: `Genesis Hash SHA-256 selesai dalam ${latencyMs} ms.`,
+      });
+
       await refreshList();
       window.dispatchEvent(new CustomEvent("siklus:data-updated"));
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Terjadi kesalahan saat menyimpan."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Terjadi kesalahan saat menyimpan.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -234,6 +255,7 @@ export function InputBatchClient({
   function handleCopyHash(hash: string) {
     void navigator.clipboard.writeText(hash);
     setCopiedHash(true);
+    toast.success("Genesis Hash SHA-256 disalin.");
     setTimeout(() => setCopiedHash(false), 2000);
   }
 
