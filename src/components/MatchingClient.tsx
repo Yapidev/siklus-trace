@@ -37,7 +37,7 @@ const SupplyChainMap = dynamic(
     loading: () => (
       <div
         className="h-[280px] sm:h-[320px] w-full animate-pulse rounded-[10px] border border-border-subtle bg-muted"
-        aria-label="Memuat peta rute matching"
+        aria-label="Memuat peta jarak matching"
       />
     ),
   }
@@ -592,7 +592,7 @@ export function MatchingClient({
           {matchingNodes.length > 0 ? (
             <ModernCard>
               <CardHeader
-                title={`Peta Rute & Jarak Haversine — ${activeEntry.industry.name}`}
+                title={`Peta Jarak Garis Lurus (Haversine) — ${activeEntry.industry.name}`}
                 action={
                   <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-text-secondary">
                     <span className="inline-flex items-center gap-1.5">

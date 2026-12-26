@@ -27,7 +27,7 @@ export function exportDashboardCsv(
     ["RINGKASAN KPI", "NILAI", "SATUAN"],
     ["Total Tonase Terkelola", String(metrics.total_tonnage), "ton"],
     ["Total Berat Terkelola", String(metrics.total_weight_kg), "kg"],
-    ["Diversion Rate (Teralihkan dari TPA)", String(metrics.diversion_rate_pct), "%"],
+    ["Diversion Rate (Lewat Tahap Terkumpul)", String(metrics.diversion_rate_pct), "%"],
     [
       "Estimasi Reduksi Emisi CO2e",
       String(metrics.co2e_reduction_ton),
@@ -142,7 +142,7 @@ export async function exportDashboardPdf(
     body: [
       [
         `${formatNumberID(metrics.total_tonnage, 2)} ton (${formatNumberID(metrics.total_weight_kg, 0)} kg)`,
-        `${formatNumberID(metrics.diversion_rate_pct, 1)}% (${formatNumberID(metrics.diverted_weight_kg, 0)} kg teralihkan)`,
+        `${formatNumberID(metrics.diversion_rate_pct, 1)}% (${formatNumberID(metrics.diverted_weight_kg, 0)} kg sudah diproses)`,
         `${formatNumberID(metrics.co2e_reduction_ton, 2)} ton CO2e (1,5 tCO2e/ton plastik)`,
         `${metrics.total_batches} batch (${metrics.active_units_count} unit TPS3R/BSI)`,
         `${metrics.verified_transactions_count} transaksi`,

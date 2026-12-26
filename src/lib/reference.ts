@@ -1,5 +1,5 @@
 export const CO2E_METHODOLOGY_NOTE =
-  "Rata-rata konservatif 1,5 tCO2e/ton plastik (acuan UK DESNZ/DEFRA AR5 & US EPA WARM v16: PET 1,65 | HDPE 1,32 | PP 1,27 tCO2e/ton; kalibrasi spesifik polimer pada fase TKT 5).";
+  "Estimasi awal dengan faktor seragam 1,5 tCO2e/ton plastik (acuan UK DESNZ/DEFRA AR5 & US EPA WARM v16: PET 1,65 | HDPE 1,32 | PP 1,27 tCO2e/ton; kalibrasi spesifik polimer pada fase TKT 5).";
 
 export const CO2E_METHODOLOGY_SHORT = "1,5 tCO2e/ton · DEFRA AR5 & EPA WARM v16";
 

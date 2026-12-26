@@ -268,7 +268,7 @@ export function DashboardClient({
     {
       label: "Diversion Rate",
       value: `${formatNumberID(metrics.diversion_rate_pct, 1)}%`,
-      meta: `${formatNumberID(metrics.diverted_weight_kg, 0)} kg teralihkan dari TPA`,
+      meta: `${formatNumberID(metrics.diverted_weight_kg, 0)} kg sudah diproses (lewat tahap Terkumpul)`,
       icon: Recycle,
       href: "/passport",
     },
@@ -499,7 +499,7 @@ export function DashboardClient({
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3.5 text-[12px] text-text-secondary">
-            <span>Plastik: 1,5 tCO2e/ton (konservatif) · Non-plastik: 0,9 tCO2e/ton</span>
+            <span>Plastik: 1,5 tCO2e/ton (estimasi awal) · Non-plastik: 0,9 tCO2e/ton</span>
             <span>
               {metrics.storage_mode === "supabase"
                 ? "Supabase PostgreSQL"
