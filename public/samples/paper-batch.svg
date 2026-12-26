@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
-  <rect width="320" height="200" fill="#F4F5F3"/>
-  <rect x="16" y="16" width="288" height="168" stroke="#18221D" stroke-width="1.5" fill="#FFFFFF"/>
-  <path d="M40 132h240M40 100h240M40 68h240" stroke="#D8DDD9" stroke-width="1"/>
-  <rect x="44" y="44" width="68" height="68" stroke="#18221D" stroke-width="2" fill="#F4F5F3"/>
-  <text x="78" y="85" text-anchor="middle" font-family="ui-monospace,monospace" font-size="22" font-weight="700" fill="#18221D">20</text>
-  <text x="130" y="72" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#0A0A0A">KARDUS / OCC</text>
-  <text x="130" y="96" font-family="ui-monospace,monospace" font-size="12" fill="#4B5550">OLD CORRUGATED CONTAINERS</text>
-  <text x="44" y="156" font-family="ui-monospace,monospace" font-size="11" fill="#4B5550">BALED FIBER · DRY PULP · CO2e 0.9x</text>
+  <rect width="320" height="200" fill="#EEF3F0"/>
+  <rect x="24" y="24" width="72" height="72" rx="14" fill="#334155"/>
+  <text x="60" y="71" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">20</text>
+  <text x="114" y="58" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="800" letter-spacing="-1" fill="#18241D">KARDUS</text>
+  <text x="114" y="88" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="600" fill="#53645A">Serat / OCC</text>
+  <rect x="24" y="122" width="272" height="54" rx="12" fill="#FFFFFF"/>
+  <text x="42" y="155" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="600" fill="#18241D">Baled Fiber</text>
+  <text x="278" y="155" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#334155">0,9x CO2e</text>
 </svg>

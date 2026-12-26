@@ -279,7 +279,7 @@ export function PassportAuditClient({
             id="batch-switcher"
             value={data.batch.batch_id}
             onChange={(e) => router.push(`/passport/${e.target.value}`)}
-            className="modern-focus h-9 w-full sm:w-auto sm:min-w-[260px] border border-border-input text-[13px] font-medium text-text-primary"
+            className="h-9 w-full sm:w-auto sm:min-w-[260px] border border-border-input text-[13px] font-medium text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
           >
             {data.all_batches.map((item) => (
               <option key={item.batch_id} value={item.batch_id}>
@@ -443,12 +443,12 @@ export function PassportAuditClient({
       <ModernCard className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
         <div className="lg:col-span-9 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-            <div className="w-full aspect-[16/10] sm:aspect-auto sm:w-44 sm:h-28 rounded-[8px] border border-border-subtle bg-hover overflow-hidden shrink-0">
+            <div className="w-full aspect-[16/10] sm:aspect-auto sm:w-52 sm:h-[130px] rounded-[10px] border border-border-subtle bg-hover overflow-hidden shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={data.batch.photo_url || "/samples/pet-batch.svg"}
                 alt={`Material ${data.batch.batch_id}`}
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover"
               />
             </div>
 

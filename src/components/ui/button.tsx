@@ -58,7 +58,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export const inputClassName =
-  "modern-focus h-10 w-full rounded-[8px] border border-border-input bg-surface px-3 text-[13.5px] text-text-primary placeholder:text-text-secondary/70 transition-colors hover:border-text-secondary/50 focus:border-primary disabled:cursor-not-allowed disabled:opacity-60";
+  "h-10 w-full rounded-[8px] border border-border-input bg-surface px-3 text-[13.5px] text-text-primary placeholder:text-text-secondary/70 transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const labelClassName =
   "mb-1.5 block text-[12.5px] font-medium text-text-primary";

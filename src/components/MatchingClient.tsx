@@ -698,10 +698,10 @@ export function MatchingClient({
                                     [key]: e.target.value,
                                   }))
                                 }
-                                className={`modern-focus h-8 w-24 rounded-[6px] border bg-surface px-2 text-right text-[13px] tabular-nums transition-colors ${
+                                className={`h-8 w-24 rounded-[8px] border bg-surface px-2.5 text-right text-[13px] tabular-nums transition-[border-color,box-shadow] duration-150 ${
                                   overBudget
                                     ? "border-error text-error-ink"
-                                    : "border-border-input hover:border-text-secondary/50 focus:border-primary text-text-primary"
+                                    : "border-border-input hover:border-text-secondary/50 text-text-primary"
                                 }`}
                               />
                             </div>

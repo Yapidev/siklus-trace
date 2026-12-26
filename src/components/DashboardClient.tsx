@@ -371,7 +371,7 @@ export function DashboardClient({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari batch / TPS3R..."
                 aria-label="Cari batch atau unit TPS3R"
-                className="modern-focus h-9 w-48 rounded-[8px] border border-border-input bg-surface pl-8.5 pr-3 text-[12.5px] text-text-primary placeholder:text-text-secondary/70 hover:border-text-secondary/50 focus:border-primary"
+                className="h-9 w-48 rounded-[8px] border border-border-input bg-surface pl-8.5 pr-3 text-[12.5px] text-text-primary placeholder:text-text-secondary/70 transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
               />
             </div>
 
@@ -379,7 +379,7 @@ export function DashboardClient({
               value={materialFilter}
               onChange={(e) => setMaterialFilter(e.target.value)}
               aria-label="Filter jenis material"
-              className="modern-focus h-9 border border-border-input text-[12.5px] text-text-primary"
+              className="h-9 border border-border-input text-[12.5px] text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
             >
               <option value="ALL">Semua Material</option>
               {materialOptions.map((m) => (
@@ -393,7 +393,7 @@ export function DashboardClient({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter status batch"
-              className="modern-focus h-9 border border-border-input text-[12.5px] text-text-primary"
+              className="h-9 border border-border-input text-[12.5px] text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
             >
               <option value="ALL">Semua Status</option>
               {(
