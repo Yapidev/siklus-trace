@@ -3,11 +3,13 @@ import React from "react";
 export function ModernCard({
   className = "",
   children,
-}: {
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return <div className={`modern-card p-5 sm:p-6 ${className}`}>{children}</div>;
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className={`modern-card p-5 sm:p-6 ${className}`} {...props}>
+      {children}
+    </div>
+  );
 }
 
 export function CardHeader({

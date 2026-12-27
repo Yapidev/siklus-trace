@@ -297,7 +297,10 @@ export function DashboardClient({
           Dashboard Rantai Pasok Hijau
         </h1>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div
+          data-tour="dash-export"
+          className="flex flex-wrap items-center gap-2 shrink-0"
+        >
           <Button
             variant="outline"
             size="md"
@@ -354,7 +357,7 @@ export function DashboardClient({
       ) : null}
 
       {/* Row 1: Clean Modernize KPI Strip */}
-      <section aria-label="Ringkasan KPI" className="space-y-2.5">
+      <section data-tour="dash-kpi" aria-label="Ringkasan KPI" className="space-y-2.5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-5">
           {kpiCards.map((card) => {
             const Icon = card.icon;
@@ -377,6 +380,7 @@ export function DashboardClient({
                     {hasTooltip ? (
                       <button
                         type="button"
+                        data-tour="dash-co2-info"
                         aria-label="Lihat metodologi estimasi reduksi CO2e"
                         aria-expanded={showCo2Info}
                         onMouseEnter={() => setCo2InfoHover(true)}
@@ -555,7 +559,7 @@ export function DashboardClient({
       </section>
 
       {/* Row 2b: Supply Chain Map (Leaflet + OpenStreetMap, lazy-loaded) */}
-      <section aria-label="Peta Sebaran Unit Rantai Pasok">
+      <section data-tour="dash-map" aria-label="Peta Sebaran Unit Rantai Pasok">
         <ModernCard>
           <CardHeader
             title="Peta Sebaran Unit & Aliran Material"
@@ -587,7 +591,7 @@ export function DashboardClient({
       </section>
 
       {/* Row 2c: Surabaya Baseline Context (DLH & SIPSN) */}
-      <section aria-label="Konteks Baseline Surabaya">
+      <section data-tour="dash-baseline" aria-label="Konteks Baseline Surabaya">
         <ModernCard className="p-4 sm:p-5">
           <div className="mb-3.5 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">

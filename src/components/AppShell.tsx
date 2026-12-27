@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useState, useSyncExternalStore } from "react";
 import {
+  Compass,
   GitCompareArrows,
   LayoutDashboard,
   Leaf,
@@ -18,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
+import { GUIDE_STEPS, GuidedTour } from "./GuidedTour";
 import { ConfirmDialog } from "./ui/confirm-dialog";
 
 interface NavItem {
@@ -90,11 +92,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [guideStepIndex, setGuideStepIndex] = useState(0);
+  const [visitedGuideIds, setVisitedGuideIds] = useState<string[]>(["dashboard"]);
   const [tooltip, setTooltip] = useState<{
     label: string;
     top: number;
     left: number;
   } | null>(null);
+
+  function openGuide() {
+    setGuideOpen(true);
+    setMobileOpen(false);
+    hideTooltip();
+    const matchIndex = GUIDE_STEPS.findIndex((s) =>
+      s.navHref === "/" ? pathname === "/" : pathname.startsWith(s.navHref)
+    );
+    const startIdx = matchIndex >= 0 ? matchIndex : 0;
+    setGuideStepIndex(startIdx);
+    const startId = GUIDE_STEPS[startIdx]?.id;
+    if (startId) {
+      setVisitedGuideIds((prev) =>
+        prev.includes(startId) ? prev : [...prev, startId]
+      );
+    }
+  }
+
+  function handleGuideStepChange(nextIndex: number) {
+    setGuideStepIndex(nextIndex);
+    const id = GUIDE_STEPS[nextIndex]?.id;
+    if (id) {
+      setVisitedGuideIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    }
+  }
+
+  const activeGuideHref = guideOpen
+    ? GUIDE_STEPS[guideStepIndex]?.navHref ?? null
+    : null;
 
   function toggleTheme() {
     const next = !darkMode;
@@ -215,6 +249,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <ul className="space-y-1">
                 {group.items.map((item) => {
                   const active = item.match(pathname);
+                  const isGuideTarget = activeGuideHref === item.href;
                   const Icon = item.icon;
                   return (
                     <li key={item.href}>
@@ -231,12 +266,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         onFocus={(e) => !isMobile && showTooltip(e, item.label)}
                         onBlur={hideTooltip}
                         aria-label={collapsed ? item.label : undefined}
-                        className={`modern-focus flex min-h-[42px] items-center rounded-[8px] px-3 text-[13.5px] font-medium transition-colors ${
+                        className={`modern-focus relative flex min-h-[42px] items-center rounded-[8px] px-3 text-[13.5px] font-medium transition-colors ${
                           collapsed ? "justify-center px-0" : "gap-3"
                         } ${
                           active
                             ? "bg-primary text-white"
                             : "text-text-primary hover:bg-hover hover:text-primary-ink"
+                        } ${
+                          isGuideTarget
+                            ? "ring-2 ring-primary ring-offset-2 ring-offset-surface"
+                            : ""
                         }`}
                       >
                         <Icon
@@ -246,8 +285,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           strokeWidth={1.85}
                         />
                         {!collapsed && (
-                          <span className="truncate">{item.label}</span>
+                          <span className="flex-1 truncate">{item.label}</span>
                         )}
+                        {!collapsed && isGuideTarget ? (
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                              active
+                                ? "bg-white/20 text-white"
+                                : "bg-primary-soft text-primary-ink"
+                            }`}
+                          >
+                            {GUIDE_STEPS[guideStepIndex]?.stepNumber}
+                          </span>
+                        ) : null}
                       </Link>
                     </li>
                   );
@@ -257,10 +307,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
 
-        {/* Sidebar Footer: Theme Switcher + Seed Reset */}
+        {/* Sidebar Footer: Guide + Theme Switcher + Seed Reset */}
         <div className="shrink-0 border-t border-border-subtle p-3 space-y-2">
           {!collapsed ? (
             <>
+              <button
+                type="button"
+                onClick={openGuide}
+                className={`modern-focus flex h-9 w-full items-center gap-2.5 rounded-[8px] px-3 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                  guideOpen
+                    ? "bg-primary-soft text-primary-ink"
+                    : "text-primary-ink bg-primary-soft/65 hover:bg-primary-soft"
+                }`}
+              >
+                <Compass className="h-4 w-4 shrink-0" strokeWidth={1.95} />
+                <span>Panduan Penggunaan</span>
+              </button>
+
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -296,6 +359,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </>
           ) : (
             <div className="flex flex-col items-center gap-1.5">
+              <button
+                type="button"
+                onClick={openGuide}
+                onMouseEnter={(e) => showTooltip(e, "Panduan Penggunaan")}
+                onMouseLeave={hideTooltip}
+                onFocus={(e) => showTooltip(e, "Panduan Penggunaan")}
+                onBlur={hideTooltip}
+                aria-label="Panduan Penggunaan"
+                className={`modern-focus flex h-9 w-9 items-center justify-center rounded-[8px] transition-colors cursor-pointer ${
+                  guideOpen
+                    ? "bg-primary text-white"
+                    : "bg-primary-soft text-primary-ink hover:brightness-95"
+                }`}
+              >
+                <Compass className="h-[18px] w-[18px]" strokeWidth={1.95} />
+              </button>
+
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -381,14 +461,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Buka menu navigasi"
-            className="modern-focus flex h-9 w-9 items-center justify-center rounded-[8px] text-text-primary hover:bg-hover cursor-pointer"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={openGuide}
+              aria-label="Buka panduan penggunaan"
+              className="modern-focus inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-primary-soft px-2.5 text-[12px] font-semibold text-primary-ink hover:brightness-95 cursor-pointer"
+            >
+              <Compass className="h-4 w-4" strokeWidth={2} />
+              <span>Panduan</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Buka menu navigasi"
+              className="modern-focus flex h-9 w-9 items-center justify-center rounded-[8px] text-text-primary hover:bg-hover cursor-pointer"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Workspace */}
@@ -419,6 +511,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         busy={resetting}
         onConfirm={handleResetSeed}
         onCancel={() => setConfirmReset(false)}
+      />
+
+      {/* Interactive Spotlight Guided Tour */}
+      <GuidedTour
+        open={guideOpen}
+        stepIndex={guideStepIndex}
+        visitedIds={visitedGuideIds}
+        onStepChange={handleGuideStepChange}
+        onClose={() => setGuideOpen(false)}
       />
 
       {/* Global Toast Notifications */}

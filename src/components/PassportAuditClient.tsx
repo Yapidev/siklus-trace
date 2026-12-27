@@ -304,7 +304,10 @@ export function PassportAuditClient({
           Traceability &amp; Tamper Detection Test
         </h1>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0">
+        <div
+          data-tour="passport-switcher"
+          className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0"
+        >
           <label
             htmlFor="batch-switcher"
             className="text-[12.5px] font-medium text-text-secondary whitespace-nowrap"
@@ -403,6 +406,7 @@ export function PassportAuditClient({
             <Button
               variant="primary"
               size="md"
+              data-tour="passport-verify"
               className="w-full sm:w-auto"
               disabled={busyAction !== null}
               onClick={handleVerifyChain}
@@ -417,6 +421,7 @@ export function PassportAuditClient({
               <Button
                 variant="danger-solid"
                 size="md"
+                data-tour="passport-tamper"
                 className="w-full sm:w-auto"
                 disabled={busyAction !== null}
                 onClick={handleSimulateTamper}
@@ -430,6 +435,7 @@ export function PassportAuditClient({
               <Button
                 variant="outline"
                 size="md"
+                data-tour="passport-tamper"
                 className="w-full sm:w-auto"
                 disabled={busyAction !== null}
                 onClick={handleRestoreTamper}
@@ -578,7 +584,7 @@ export function PassportAuditClient({
       </ModernCard>
 
       {/* 5-Status Stepper */}
-      <ModernCard className="space-y-4">
+      <ModernCard data-tour="passport-stepper" className="space-y-4">
         <CardHeader
           title="Progres 5 Status Rantai Pasok"
           className="mb-0"

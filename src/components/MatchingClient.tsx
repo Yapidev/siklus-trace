@@ -422,7 +422,7 @@ export function MatchingClient({
       ) : null}
 
       {/* Industry Buyer Demand Selector */}
-      <section aria-label="Kebutuhan Pembeli Industri">
+      <section data-tour="matching-demands" aria-label="Kebutuhan Pembeli Industri">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {data.demands.map((demand) => {
             const entry = data.matrix[demand.demand_id];
@@ -574,6 +574,7 @@ export function MatchingClient({
                 <Button
                   variant="primary"
                   size="md"
+                  data-tour="matching-agg"
                   disabled={busyKey !== null}
                   onClick={() =>
                     handleConfirmAggregation(activeEntry.aggregation!)
@@ -590,6 +591,7 @@ export function MatchingClient({
 
           {/* Interactive Supply Chain Route Map */}
           {matchingNodes.length > 0 ? (
+            <div data-tour="matching-map">
             <ModernCard>
               <CardHeader
                 title={`Peta Jarak Garis Lurus (Haversine) — ${activeEntry.industry.name}`}
@@ -612,6 +614,7 @@ export function MatchingClient({
                 heightClass="h-[280px] sm:h-[320px]"
               />
             </ModernCard>
+            </div>
           ) : null}
 
           {/* Ranked Candidates */}

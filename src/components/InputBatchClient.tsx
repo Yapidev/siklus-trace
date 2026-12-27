@@ -290,7 +290,7 @@ export function InputBatchClient({
               </div>
             ) : null}
 
-            <div>
+            <div data-tour="input-unit">
               <label htmlFor="unit_id" className={labelClassName}>
                 Unit Pengumpul
               </label>
@@ -317,7 +317,7 @@ export function InputBatchClient({
               ) : null}
             </div>
 
-            <fieldset className="space-y-2">
+            <fieldset data-tour="input-material" className="space-y-2">
               <legend className={labelClassName}>Jenis Material</legend>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {MATERIAL_TYPES.map((item) => {
@@ -349,7 +349,7 @@ export function InputBatchClient({
               </div>
             </fieldset>
 
-            <fieldset className="space-y-2">
+            <fieldset data-tour="input-grade" className="space-y-2">
               <legend className={labelClassName}>Grade Kualitas</legend>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {GRADE_OPTIONS.map((opt) => {
@@ -382,7 +382,7 @@ export function InputBatchClient({
             </fieldset>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              <div data-tour="input-weight">
                 <label htmlFor="weight_kg" className={labelClassName}>
                   Berat Bersih (kg)
                 </label>
@@ -474,7 +474,13 @@ export function InputBatchClient({
             </div>
 
             <div className="flex justify-end border-t border-border-subtle pt-4">
-              <Button type="submit" variant="primary" size="lg" disabled={submitting}>
+              <Button
+                type="submit"
+                data-tour="input-submit"
+                variant="primary"
+                size="lg"
+                disabled={submitting}
+              >
                 <QrCode className="h-4 w-4" strokeWidth={2} />
                 {submitting
                   ? "Menghitung SHA-256 & QR..."
