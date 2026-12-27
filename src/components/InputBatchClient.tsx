@@ -20,7 +20,7 @@ const QrCodeDisplay = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="h-[196px] w-[196px] animate-pulse rounded-[12px] border border-border-subtle bg-muted"
+        className="h-[196px] w-[196px] motion-safe:animate-pulse rounded-[12px] border border-border-subtle bg-muted"
         aria-label="Memuat QR Code"
       />
     ),
@@ -28,10 +28,10 @@ const QrCodeDisplay = dynamic(
 );
 import { Button, inputClassName, labelClassName } from "./ui/button";
 import { CardHeader, ModernCard } from "./ui/card";
+import { HashSeal } from "./HashSeal";
 import {
   calculateCo2eTon,
   computeEventHash,
-  formatShortHash,
   GENESIS_PREV_HASH,
 } from "@/lib/crypto";
 import { formatNumberID, formatTimestampID } from "@/lib/format";
@@ -264,7 +264,7 @@ export function InputBatchClient({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-[22px] sm:text-[24px] leading-tight font-bold tracking-[-0.02em] text-text-primary">
+      <h1 className="text-heading sm:text-display leading-tight font-bold tracking-[-0.02em] text-text-primary">
         Input Batch &amp; QR Digital Material Passport
       </h1>
 
@@ -273,10 +273,10 @@ export function InputBatchClient({
         <ModernCard className="lg:col-span-7">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border-subtle">
-              <h2 className="text-[16px] font-semibold text-text-primary">
+              <h2 className="text-title font-semibold text-text-primary">
                 Pencatatan Batch TPS3R
               </h2>
-              <span className="text-[12.5px] font-medium text-text-secondary tabular-nums">
+              <span className="text-body font-medium text-text-secondary tabular-nums">
                 Batch berikutnya: <strong className="text-text-primary">{nextBatchId}</strong>
               </span>
             </div>
@@ -284,7 +284,7 @@ export function InputBatchClient({
             {error ? (
               <div
                 role="alert"
-                className="rounded-[8px] border border-error/25 bg-error-soft p-3 text-[13px] font-medium text-error-ink"
+                className="rounded-[8px] border border-error/25 bg-error-soft p-3 text-body font-medium text-error-ink"
               >
                 {error}
               </div>
@@ -302,12 +302,12 @@ export function InputBatchClient({
               >
                 {collectionUnits.map((u) => (
                   <option key={u.id} value={u.id}>
-                    {u.name} — {u.city} ({u.unit_type})
+                    {u.name}, {u.city} ({u.unit_type})
                   </option>
                 ))}
               </select>
               {selectedUnit ? (
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-text-secondary">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-text-secondary">
                   <span className="inline-flex items-center gap-1 tabular-nums">
                     <MapPin className="h-3.5 w-3.5 text-primary" strokeWidth={1.85} />
                     {selectedUnit.lat.toFixed(4)}, {selectedUnit.lng.toFixed(4)}
@@ -333,11 +333,11 @@ export function InputBatchClient({
                           : "border-border-input bg-surface text-text-primary hover:bg-hover"
                       }`}
                     >
-                      <div className="text-[13px] font-semibold">
+                      <div className="text-body font-semibold">
                         {item.value}
                       </div>
                       <div
-                        className={`mt-0.5 text-[11px] ${
+                        className={`mt-0.5 text-caption ${
                           selected ? "text-white/85" : "text-text-secondary"
                         }`}
                       >
@@ -365,11 +365,11 @@ export function InputBatchClient({
                           : "border-border-input bg-surface text-text-primary hover:bg-hover"
                       }`}
                     >
-                      <div className="text-[13px] font-semibold">
+                      <div className="text-body font-semibold">
                         Grade {opt.value}
                       </div>
                       <div
-                        className={`mt-0.5 text-[11px] leading-snug ${
+                        className={`mt-0.5 text-caption leading-snug ${
                           selected ? "text-primary-ink/85" : "text-text-secondary"
                         }`}
                       >
@@ -397,7 +397,7 @@ export function InputBatchClient({
                   onChange={(e) => setWeightKg(e.target.value)}
                   className={`${inputClassName} tabular-nums`}
                 />
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-y-1.5 text-[12px]">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-y-1.5 text-caption">
                   <div className="flex gap-1.5">
                     {[200, 350, 500].map((preset) => (
                       <button
@@ -446,10 +446,10 @@ export function InputBatchClient({
                       : photoUrl
                   }
                   onChange={(e) => setPhotoUrl(e.target.value)}
-                  className={`${inputClassName} flex-1 text-[13px]`}
+                  className={`${inputClassName} flex-1 text-body`}
                 />
                 <div className="flex gap-2 shrink-0">
-                  <label className="modern-focus flex-1 sm:flex-initial h-10 inline-flex items-center justify-center gap-1.5 px-3.5 text-[13px] font-medium text-text-primary bg-surface border border-border-input hover:bg-hover rounded-[8px] transition-colors cursor-pointer">
+                  <label className="modern-focus flex-1 sm:flex-initial h-10 inline-flex items-center justify-center gap-1.5 px-3.5 text-body font-medium text-text-primary bg-surface border border-border-input hover:bg-hover rounded-[8px] transition-colors cursor-pointer">
                     <ImageIcon className="h-4 w-4 text-text-secondary" strokeWidth={1.85} />
                     Unggah
                     <input
@@ -496,13 +496,13 @@ export function InputBatchClient({
             <>
               <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-4">
                 <div>
-                  <div className="text-[12px] font-medium tabular-nums text-primary-ink">
+                  <div className="text-caption font-medium tabular-nums text-primary-ink">
                     Terbit dalam {issued.latencyMs} ms · SHA-256 Web Crypto
                   </div>
-                  <h2 className="mt-1 text-[20px] font-bold tabular-nums text-text-primary">
+                  <h2 className="mt-1 text-heading font-bold tabular-nums text-text-primary">
                     {issued.batch.batch_id}
                   </h2>
-                  <p className="text-[12.5px] text-text-secondary">
+                  <p className="text-body text-text-secondary">
                     {issued.unit.name} · {issued.unit.city}
                   </p>
                 </div>
@@ -515,27 +515,27 @@ export function InputBatchClient({
                   batchId={issued.batch.batch_id}
                   size={176}
                 />
-                <p className="mt-2 text-center text-[11.5px] text-text-secondary break-all">
+                <p className="mt-2 text-center text-caption text-text-secondary break-all">
                   {origin}/passport/{issued.batch.batch_id}
                 </p>
               </div>
 
               <dl className="grid grid-cols-3 gap-2 rounded-[10px] border border-border-subtle bg-hover p-3 text-center">
                 <div>
-                  <dt className="text-[11.5px] text-text-secondary">Material</dt>
-                  <dd className="mt-0.5 text-[13.5px] font-semibold text-text-primary">
+                  <dt className="text-caption text-text-secondary">Material</dt>
+                  <dd className="mt-0.5 text-body font-semibold text-text-primary">
                     {issued.batch.material_type}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11.5px] text-text-secondary">Grade</dt>
-                  <dd className="mt-0.5 text-[13.5px] font-semibold text-text-primary">
+                  <dt className="text-caption text-text-secondary">Grade</dt>
+                  <dd className="mt-0.5 text-body font-semibold text-text-primary">
                     {issued.batch.grade}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11.5px] text-text-secondary">Berat</dt>
-                  <dd className="mt-0.5 text-[13.5px] font-semibold tabular-nums text-text-primary">
+                  <dt className="text-caption text-text-secondary">Berat</dt>
+                  <dd className="mt-0.5 text-body font-semibold tabular-nums text-text-primary">
                     {formatNumberID(issued.batch.weight_kg, 0)} kg
                   </dd>
                 </div>
@@ -543,7 +543,7 @@ export function InputBatchClient({
 
               <div className="space-y-2 rounded-[10px] border border-border-subtle bg-hover p-3.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-medium text-text-primary">
+                  <span className="text-caption font-medium text-text-primary">
                     Genesis Hash (SHA-256)
                   </span>
                   <button
@@ -551,7 +551,7 @@ export function InputBatchClient({
                     onClick={() =>
                       handleCopyHash(issued.genesisEvent.current_hash)
                     }
-                    className="inline-flex items-center gap-1 text-[11.5px] font-medium text-primary-ink hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-caption font-medium text-primary-ink hover:underline cursor-pointer"
                   >
                     {copiedHash ? (
                       <>
@@ -564,10 +564,10 @@ export function InputBatchClient({
                     )}
                   </button>
                 </div>
-                <div className="rounded-[6px] border border-border-subtle bg-surface p-2 font-mono text-[11px] break-all text-text-primary">
+                <div className="rounded-[6px] border border-border-subtle bg-surface p-2 font-mono text-caption break-all text-text-primary">
                   {issued.genesisEvent.current_hash}
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-text-secondary">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-caption text-text-secondary">
                   <span>{issued.genesisEvent.event_id}</span>
                   <span>
                     {issued.clientHashMatched
@@ -580,14 +580,14 @@ export function InputBatchClient({
               <div className="flex flex-col sm:flex-row gap-2">
                 <Link
                   href={`/passport/${issued.batch.batch_id}`}
-                  className="modern-focus flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-[8px] bg-primary px-4 text-[13px] font-medium text-white hover:bg-primary-hover transition-colors"
+                  className="modern-focus flex-1 inline-flex h-9 items-center justify-center gap-1.5 rounded-[8px] bg-primary px-4 text-body font-medium text-white hover:bg-primary-hover transition-colors"
                 >
                   Buka Traceability &amp; Uji Tamper
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/matching"
-                  className="modern-focus inline-flex h-9 items-center justify-center rounded-[8px] border border-border-input bg-surface px-3.5 text-[13px] font-medium text-text-primary hover:bg-hover transition-colors"
+                  className="modern-focus inline-flex h-9 items-center justify-center rounded-[8px] border border-border-input bg-surface px-3.5 text-body font-medium text-text-primary hover:bg-hover transition-colors"
                 >
                   Matching B2B
                 </Link>
@@ -595,11 +595,11 @@ export function InputBatchClient({
             </>
           ) : (
             <div className="space-y-4">
-              <h2 className="text-[16px] font-semibold text-text-primary pb-3 border-b border-border-subtle">
+              <h2 className="text-title font-semibold text-text-primary pb-3 border-b border-border-subtle">
                 Ringkasan Paspor
               </h2>
 
-              <dl className="divide-y divide-border-subtle text-[13px]">
+              <dl className="divide-y divide-border-subtle text-body">
                 <div className="flex justify-between gap-2 py-2.5 first:pt-0">
                   <dt className="text-text-secondary">Batch ID</dt>
                   <dd className="font-semibold tabular-nums text-text-primary">
@@ -633,7 +633,7 @@ export function InputBatchClient({
                 </div>
               </dl>
 
-              <p className="rounded-[8px] bg-hover p-3 text-[12px] leading-relaxed text-text-secondary">
+              <p className="rounded-[8px] bg-hover p-3 text-caption leading-relaxed text-text-secondary">
                 QR Code unik dan Genesis Hash SHA-256 (Web Crypto API) diterbitkan
                 seketika setelah formulir dikirim.
               </p>
@@ -649,7 +649,7 @@ export function InputBatchClient({
           action={
             <Link
               href="/passport"
-              className="text-[12.5px] font-medium text-primary-ink hover:underline"
+              className="text-body font-medium text-primary-ink hover:underline"
             >
               Buka Audit Rantai →
             </Link>
@@ -657,9 +657,9 @@ export function InputBatchClient({
         />
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-left text-[13px]">
+          <table className="w-full min-w-[720px] border-collapse text-left text-body">
             <thead>
-              <tr className="border-b border-border-subtle text-[12px] font-medium text-text-secondary">
+              <tr className="border-b border-border-subtle text-caption font-medium text-text-secondary">
                 <th className="py-2.5 pr-3">Batch ID</th>
                 <th className="py-2.5 px-3">Unit TPS3R</th>
                 <th className="py-2.5 px-3">Material</th>
@@ -691,16 +691,16 @@ export function InputBatchClient({
                   <td className="py-3 px-3 whitespace-nowrap">
                     <StatusBadge status={b.status} />
                   </td>
-                  <td className="py-3 px-3 text-[12px] tabular-nums text-text-secondary whitespace-nowrap">
+                  <td className="py-3 px-3 text-caption tabular-nums text-text-secondary whitespace-nowrap">
                     {formatTimestampID(b.created_at)}
                   </td>
-                  <td className="py-3 px-3 font-mono text-[11.5px] text-text-secondary whitespace-nowrap">
-                    {b.latest_hash ? formatShortHash(b.latest_hash, 6, 4) : "-"}
+                  <td className="py-3 px-3 whitespace-nowrap">
+                    <HashSeal hash={b.latest_hash} />
                   </td>
                   <td className="py-3 pl-3 text-right whitespace-nowrap">
                     <Link
                       href={`/passport/${b.batch_id}`}
-                      className="text-[12.5px] font-medium text-primary-ink hover:underline"
+                      className="text-body font-medium text-primary-ink hover:underline"
                     >
                       Detail &amp; QR →
                     </Link>

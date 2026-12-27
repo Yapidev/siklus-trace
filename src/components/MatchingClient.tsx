@@ -36,7 +36,7 @@ const SupplyChainMap = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="h-[280px] sm:h-[320px] w-full animate-pulse rounded-[10px] border border-border-subtle bg-muted"
+        className="h-[280px] sm:h-[320px] w-full motion-safe:animate-pulse rounded-[10px] border border-border-subtle bg-muted"
         aria-label="Memuat peta jarak matching"
       />
     ),
@@ -308,10 +308,10 @@ export function MatchingClient({
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[22px] sm:text-[24px] leading-tight font-bold tracking-[-0.02em] text-text-primary">
+          <h1 className="text-heading sm:text-display leading-tight font-bold tracking-[-0.02em] text-text-primary">
             Smart Matching B2B
           </h1>
-          <p className="mt-0.5 text-[12.5px] text-text-secondary">
+          <p className="mt-0.5 text-body text-text-secondary">
             Bobot skor: Material 35% · Grade 25% · Volume 20% · Jarak Haversine 20%
           </p>
         </div>
@@ -337,7 +337,7 @@ export function MatchingClient({
       {showAddDemand ? (
         <ModernCard>
           <form onSubmit={handleCreateDemand} className="space-y-4">
-            <h2 className="text-[15.5px] font-semibold text-text-primary">
+            <h2 className="text-title font-semibold text-text-primary">
               Kebutuhan Bahan Baku Baru
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -459,10 +459,10 @@ export function MatchingClient({
                       <Building2 className="h-4 w-4" strokeWidth={1.9} />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[15.5px] font-semibold leading-snug text-text-primary">
+                      <div className="text-title font-semibold leading-snug text-text-primary">
                         {entry?.industry.name ?? demand.industry_id}
                       </div>
-                      <div className="mt-0.5 text-[12px] text-text-secondary">
+                      <div className="mt-0.5 text-caption text-text-secondary">
                         <span>{demand.demand_id}</span> ·{" "}
                         {entry?.industry.city} · {unmatchedCount} kandidat
                       </div>
@@ -470,7 +470,7 @@ export function MatchingClient({
                   </div>
 
                   <span
-                    className={`rounded-[6px] px-2.5 py-0.5 text-[12px] font-semibold ${
+                    className={`rounded-[6px] px-2.5 py-0.5 text-caption font-semibold ${
                       isSelected
                         ? "bg-primary text-white"
                         : "bg-muted text-text-primary"
@@ -480,21 +480,21 @@ export function MatchingClient({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 border-t border-border-subtle pt-3 text-[12.5px]">
+                <div className="grid grid-cols-3 gap-2 border-t border-border-subtle pt-3 text-body">
                   <div>
-                    <div className="text-[12px] text-text-secondary">Min. Grade</div>
+                    <div className="text-caption text-text-secondary">Min. Grade</div>
                     <div className="mt-0.5 font-semibold text-text-primary">
                       Grade {demand.min_grade}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[12px] text-text-secondary">Target Volume</div>
+                    <div className="text-caption text-text-secondary">Target Volume</div>
                     <div className="mt-0.5 font-semibold tabular-nums text-text-primary">
                       {formatNumberID(demand.target_weight_kg, 0)} kg
                     </div>
                   </div>
                   <div>
-                    <div className="text-[12px] text-text-secondary">Maks. Harga</div>
+                    <div className="text-caption text-text-secondary">Maks. Harga</div>
                     <div className="mt-0.5 font-semibold tabular-nums text-primary-ink">
                       {formatCurrencyIDR(demand.max_price_per_kg)}/kg
                     </div>
@@ -502,7 +502,7 @@ export function MatchingClient({
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[12px] tabular-nums text-text-secondary">
+                  <div className="flex justify-between text-caption tabular-nums text-text-secondary">
                     <span>
                       Terpenuhi:{" "}
                       {formatNumberID(entry?.fulfilled_weight_kg ?? 0, 0)} kg
@@ -533,14 +533,14 @@ export function MatchingClient({
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <Layers className="h-4 w-4 text-primary-ink shrink-0" strokeWidth={2} />
-                  <h2 className="text-[15px] font-semibold text-primary-ink">
+                  <h2 className="text-title font-semibold text-primary-ink">
                     Rekomendasi Agregasi Multi-TPS3R
                   </h2>
-                  <span className="text-[12.5px] font-semibold tabular-nums text-primary-ink">
+                  <span className="text-body font-semibold tabular-nums text-primary-ink">
                     · Skor {formatNumberID(activeEntry.aggregation.combined_score, 1)}/100
                   </span>
                 </div>
-                <p className="text-[13px] text-text-primary leading-relaxed">
+                <p className="text-body text-text-primary leading-relaxed">
                   Gabungkan{" "}
                   <strong>{activeEntry.aggregation.batches.length} batch</strong> (
                   {activeEntry.aggregation.batches
@@ -564,10 +564,10 @@ export function MatchingClient({
 
               <div className="flex flex-wrap items-center gap-4 shrink-0">
                 <div className="text-left lg:text-right">
-                  <div className="text-[16px] font-bold tabular-nums text-text-primary">
+                  <div className="text-title font-bold tabular-nums text-text-primary">
                     {formatCurrencyIDR(activeEntry.aggregation.estimated_total_idr)}
                   </div>
-                  <div className="text-[12px] tabular-nums text-text-secondary">
+                  <div className="text-caption tabular-nums text-text-secondary">
                     @ {formatCurrencyIDR(activeEntry.aggregation.recommended_price)}/kg
                   </div>
                 </div>
@@ -594,9 +594,9 @@ export function MatchingClient({
             <div data-tour="matching-map">
             <ModernCard>
               <CardHeader
-                title={`Peta Jarak Garis Lurus (Haversine) — ${activeEntry.industry.name}`}
+                title={`Peta Jarak Garis Lurus (Haversine): ${activeEntry.industry.name}`}
                 action={
-                  <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-text-secondary">
+                  <div className="flex flex-wrap items-center gap-3 text-caption text-text-secondary">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-0.5 w-4 rounded-full bg-primary" />
                       Rekomendasi Agregasi
@@ -620,9 +620,9 @@ export function MatchingClient({
           {/* Ranked Candidates */}
           <ModernCard>
             <CardHeader
-              title={`Kandidat Pasokan — ${activeEntry.industry.name} (${activeEntry.demand.material_type})`}
+              title={`Kandidat Pasokan: ${activeEntry.industry.name} (${activeEntry.demand.material_type})`}
               action={
-                <span className="text-[12px] tabular-nums text-text-secondary">
+                <span className="text-caption tabular-nums text-text-secondary">
                   {activeEntry.industry.lat.toFixed(4)},{" "}
                   {activeEntry.industry.lng.toFixed(4)}
                 </span>
@@ -630,7 +630,7 @@ export function MatchingClient({
             />
 
             {activeEntry.candidates.length === 0 ? (
-              <div className="py-10 text-center text-[13px] text-text-secondary">
+              <div className="py-10 text-center text-body text-text-secondary">
                 Belum ada batch pasokan yang kompatibel untuk material{" "}
                 <strong className="text-text-primary">
                   {activeEntry.demand.material_type}
@@ -658,20 +658,20 @@ export function MatchingClient({
                         <div className="flex flex-wrap items-center gap-2">
                           <Link
                             href={`/passport/${cand.batch.batch_id}`}
-                            className="text-[14.5px] font-semibold tabular-nums text-text-primary hover:text-primary-ink"
+                            className="text-body font-semibold tabular-nums text-text-primary hover:text-primary-ink"
                           >
                             {cand.batch.batch_id}
                           </Link>
-                          <span className="text-[13px] font-medium text-text-primary">
+                          <span className="text-body font-medium text-text-primary">
                             {cand.batch.material_type}
                           </span>
                           <GradeBadge grade={cand.batch.grade} />
                           <StatusBadge status={cand.batch.status} />
                         </div>
-                        <div className="text-[13px] text-text-primary">
+                        <div className="text-body text-text-primary">
                           {cand.unit.name} · {cand.unit.city}
                         </div>
-                        <div className="flex flex-wrap items-center gap-3 text-[12.5px] tabular-nums text-text-secondary">
+                        <div className="flex flex-wrap items-center gap-3 text-body tabular-nums text-text-secondary">
                           <span>
                             {formatNumberID(cand.batch.weight_kg, 0)} kg
                           </span>
@@ -684,20 +684,20 @@ export function MatchingClient({
 
                       <div className="lg:col-span-5 space-y-2">
                         <div className="flex items-baseline justify-between">
-                          <span className="text-[12px] text-text-secondary">
+                          <span className="text-caption text-text-secondary">
                             Skor kecocokan
                           </span>
-                          <span className="text-[20px] font-bold tabular-nums text-primary-ink">
+                          <span className="text-heading font-bold tabular-nums text-primary-ink">
                             {formatNumberID(cand.match_score, 1)}
-                            <span className="text-[12px] font-normal text-text-secondary">
+                            <span className="text-caption font-normal text-text-secondary">
                               /100
                             </span>
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[12px] tabular-nums">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-caption tabular-nums">
                           <div className="rounded-[6px] border border-border-subtle bg-hover/70 px-2.5 py-1.5">
-                            <div className="text-[11px] text-text-secondary">
+                            <div className="text-caption text-text-secondary">
                               Material
                             </div>
                             <div className="font-semibold text-text-primary">
@@ -705,7 +705,7 @@ export function MatchingClient({
                             </div>
                           </div>
                           <div className="rounded-[6px] border border-border-subtle bg-hover/70 px-2.5 py-1.5">
-                            <div className="text-[11px] text-text-secondary">
+                            <div className="text-caption text-text-secondary">
                               Grade
                             </div>
                             <div className="font-semibold text-text-primary">
@@ -713,7 +713,7 @@ export function MatchingClient({
                             </div>
                           </div>
                           <div className="rounded-[6px] border border-border-subtle bg-hover/70 px-2.5 py-1.5">
-                            <div className="text-[11px] text-text-secondary">
+                            <div className="text-caption text-text-secondary">
                               Volume
                             </div>
                             <div className="font-semibold text-text-primary">
@@ -721,7 +721,7 @@ export function MatchingClient({
                             </div>
                           </div>
                           <div className="rounded-[6px] border border-border-subtle bg-hover/70 px-2.5 py-1.5">
-                            <div className="text-[11px] text-text-secondary">
+                            <div className="text-caption text-text-secondary">
                               Jarak
                             </div>
                             <div className="font-semibold text-text-primary">
@@ -733,7 +733,7 @@ export function MatchingClient({
 
                       <div className="lg:col-span-3 space-y-2 lg:text-right">
                         {cand.already_matched ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-primary-soft px-3 py-1.5 text-[12px] font-medium text-primary-ink">
+                          <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-primary-soft px-3 py-1.5 text-caption font-medium text-primary-ink">
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Terkonfirmasi
                           </span>
@@ -742,7 +742,7 @@ export function MatchingClient({
                             <div className="flex items-center lg:justify-end gap-2">
                               <label
                                 htmlFor={`price-${key}`}
-                                className="text-[11.5px] text-text-secondary"
+                                className="text-caption text-text-secondary"
                               >
                                 Rp/kg:
                               </label>
@@ -761,21 +761,21 @@ export function MatchingClient({
                                     [key]: e.target.value,
                                   }))
                                 }
-                                className={`h-8 w-24 rounded-[8px] border bg-surface px-2.5 text-right text-[13px] tabular-nums transition-[border-color,box-shadow] duration-150 ${
+                                className={`h-8 w-24 rounded-[8px] border bg-surface px-2.5 text-right text-body tabular-nums transition-[border-color,box-shadow] duration-150 ${
                                   overBudget
                                     ? "border-error text-error-ink"
                                     : "border-border-input hover:border-text-secondary/50 text-text-primary"
                                 }`}
                               />
                             </div>
-                            <div className="text-[12.5px] tabular-nums text-text-secondary">
+                            <div className="text-body tabular-nums text-text-secondary">
                               Total:{" "}
                               <strong className="text-text-primary">
                                 {formatCurrencyIDR(totalValue)}
                               </strong>
                             </div>
                             {overBudget ? (
-                              <div className="text-[11px] text-error-ink">
+                              <div className="text-caption text-error-ink">
                                 Maks.{" "}
                                 {formatCurrencyIDR(cand.demand.max_price_per_kg)}
                                 /kg
@@ -810,16 +810,16 @@ export function MatchingClient({
         <CardHeader
           title="Riwayat Transaksi Terverifikasi"
           action={
-            <span className="text-[12.5px] text-text-secondary">
+            <span className="text-body text-text-secondary">
               {data.transactions.length} transaksi
             </span>
           }
         />
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[740px] border-collapse text-left text-[13px]">
+          <table className="w-full min-w-[740px] border-collapse text-left text-body">
             <thead>
-              <tr className="border-b border-border-subtle text-[12px] font-medium text-text-secondary">
+              <tr className="border-b border-border-subtle text-caption font-medium text-text-secondary">
                 <th className="py-2.5 pr-3">Match ID</th>
                 <th className="py-2.5 px-3">Batch &amp; Unit Asal</th>
                 <th className="py-2.5 px-3">Pembeli Industri</th>
@@ -835,7 +835,7 @@ export function MatchingClient({
                 <tr>
                   <td
                     colSpan={8}
-                    className="py-8 text-center text-[13px] text-text-secondary"
+                    className="py-8 text-center text-body text-text-secondary"
                   >
                     Belum ada transaksi terverifikasi.
                   </td>
@@ -853,7 +853,7 @@ export function MatchingClient({
                       >
                         {tx.batch_id}
                       </Link>
-                      <div className="text-[12px] text-text-secondary">
+                      <div className="text-caption text-text-secondary">
                         {tx.unit_name} · {tx.batch_material} (Grade {tx.batch_grade})
                       </div>
                     </td>
@@ -861,7 +861,7 @@ export function MatchingClient({
                       <div className="font-medium text-text-primary">
                         {tx.industry_name}
                       </div>
-                      <div className="text-[11.5px] text-text-secondary">
+                      <div className="text-caption text-text-secondary">
                         {tx.demand_id}
                       </div>
                     </td>
@@ -877,7 +877,7 @@ export function MatchingClient({
                     <td className="py-3 px-3 text-right tabular-nums font-semibold text-text-primary whitespace-nowrap">
                       {formatCurrencyIDR(tx.total_value_idr)}
                     </td>
-                    <td className="py-3 pl-3 text-[12px] tabular-nums text-text-secondary whitespace-nowrap">
+                    <td className="py-3 pl-3 text-caption tabular-nums text-text-secondary whitespace-nowrap">
                       {formatTimestampID(tx.verified_at)}
                     </td>
                   </tr>

@@ -77,7 +77,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     navHref: "/",
     selector: "[data-tour='dash-baseline']",
     description:
-      "Data referensi DLH & SIPSN (12 TPS3R, Super Depo Sutorejo, 670 Bank Sampah unit, dan BSIS) — terpisah dari data batch aktif.",
+      "Data referensi DLH & SIPSN (12 TPS3R, Super Depo Sutorejo, 670 Bank Sampah unit, dan BSIS), terpisah dari data batch aktif.",
   },
   {
     id: "dash-export",
@@ -199,7 +199,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     selector: "[data-tour='passport-tamper']",
     fallbackSelector: "[data-tour='passport-verify']",
     description:
-      "Klik tombol ini untuk mengubah 1 karakter data tanpa memperbarui hash dan lihat sistem langsung mendeteksi manipulasi — lalu pulihkan lagi.",
+      "Klik tombol ini untuk mengubah 1 karakter data tanpa memperbarui hash dan lihat sistem langsung mendeteksi manipulasi. Setelah itu, pulihkan lagi.",
   },
   {
     id: "passport-stepper",
@@ -558,7 +558,7 @@ export function GuidedTour({
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-primary text-white">
               <Compass className="h-3.5 w-3.5" strokeWidth={2.2} />
             </span>
-            <span className="truncate text-[11px] font-semibold uppercase tracking-[0.04em] text-primary-ink">
+            <span className="truncate text-caption font-semibold text-primary-ink">
               {step.moduleLabel} · {step.stepNumber}/{GUIDE_STEPS.length}
             </span>
           </div>
@@ -599,14 +599,14 @@ export function GuidedTour({
                   key={item.id}
                   type="button"
                   onClick={() => goToStep(idx)}
-                  className={`modern-focus flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-left text-[12px] transition-colors cursor-pointer ${
+                  className={`modern-focus flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-left text-caption transition-colors cursor-pointer ${
                     active
                       ? "bg-primary-soft font-semibold text-primary-ink"
                       : "text-text-primary hover:bg-hover"
                   }`}
                 >
                   <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-caption font-bold ${
                       active
                         ? "bg-primary text-white"
                         : visited
@@ -628,13 +628,13 @@ export function GuidedTour({
         ) : (
           <div className="p-3.5 space-y-2.5">
             <div className="space-y-1">
-              <span className="inline-block rounded-full bg-primary-soft px-2 py-0.5 text-[10.5px] font-semibold text-primary-ink">
+              <span className="inline-block rounded-full bg-primary-soft px-2 py-0.5 text-caption font-semibold text-primary-ink">
                 {step.actionTag}
               </span>
-              <h2 className="text-[14.5px] font-bold leading-snug text-text-primary">
+              <h2 className="text-body font-bold leading-snug text-text-primary">
                 {step.title}
               </h2>
-              <p className="text-[12.5px] leading-relaxed text-text-secondary">
+              <p className="text-body leading-relaxed text-text-secondary">
                 {step.description}
               </p>
             </div>
@@ -644,13 +644,13 @@ export function GuidedTour({
                 type="button"
                 disabled={isFirst}
                 onClick={() => goToStep(stepIndex - 1)}
-                className="modern-focus inline-flex h-8 items-center gap-1 rounded-[7px] border border-border-input bg-surface px-2.5 text-[12px] font-medium text-text-primary hover:bg-hover disabled:opacity-40 cursor-pointer"
+                className="modern-focus inline-flex h-8 items-center gap-1 rounded-[7px] border border-border-input bg-surface px-2.5 text-caption font-medium text-text-primary hover:bg-hover disabled:opacity-40 cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Kembali
               </button>
 
-              <span className="text-[11px] tabular-nums text-text-secondary">
+              <span className="text-caption tabular-nums text-text-secondary">
                 {step.stepNumber} dari {GUIDE_STEPS.length}
               </span>
 
@@ -658,7 +658,7 @@ export function GuidedTour({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="modern-focus inline-flex h-8 items-center gap-1 rounded-[7px] bg-primary px-3 text-[12px] font-medium text-white hover:bg-primary-hover cursor-pointer"
+                  className="modern-focus inline-flex h-8 items-center gap-1 rounded-[7px] bg-primary px-3 text-caption font-medium text-white hover:bg-primary-hover cursor-pointer"
                 >
                   Selesai
                   <Check className="h-3.5 w-3.5" />
@@ -667,7 +667,7 @@ export function GuidedTour({
                 <button
                   type="button"
                   onClick={() => goToStep(stepIndex + 1)}
-                  className="modern-focus inline-flex h-8 items-center gap-1 rounded-[7px] bg-primary px-3 text-[12px] font-medium text-white hover:bg-primary-hover cursor-pointer"
+                  className="modern-focus inline-flex h-8 items-center gap-1 rounded-[7px] bg-primary px-3 text-caption font-medium text-white hover:bg-primary-hover cursor-pointer"
                 >
                   Lanjut
                   <ArrowRight className="h-3.5 w-3.5" />

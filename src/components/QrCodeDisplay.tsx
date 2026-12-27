@@ -70,7 +70,7 @@ export function QrCodeDisplay({
           />
         ) : (
           <div
-            className="bg-muted animate-pulse rounded-[6px]"
+            className="bg-muted motion-safe:animate-pulse rounded-[6px]"
             style={{ width: size, height: size }}
           />
         )}
@@ -81,7 +81,7 @@ export function QrCodeDisplay({
           type="button"
           onClick={handleDownload}
           disabled={!dataUrl}
-          className="modern-focus inline-flex items-center gap-1.5 h-8 px-3 text-[12px] font-semibold text-primary-ink bg-primary-soft rounded-[8px] hover:brightness-96 disabled:opacity-40 transition-colors cursor-pointer"
+          className="modern-focus inline-flex items-center gap-1.5 h-8 px-3 text-caption font-semibold text-primary-ink bg-primary-soft rounded-[8px] hover:brightness-96 disabled:opacity-40 transition-colors cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" strokeWidth={1.85} />
           Unduh QR PNG

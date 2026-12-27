@@ -1,6 +1,6 @@
 export default function MatchingLoading() {
   return (
-    <div className="space-y-6 animate-pulse" aria-busy="true" aria-label="Memuat Smart Matching B2B">
+    <div className="space-y-6 motion-safe:animate-pulse" aria-busy="true" aria-label="Memuat Smart Matching B2B">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1.5">
           <div className="h-8 w-56 rounded-[8px] bg-muted" />

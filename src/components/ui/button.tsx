@@ -23,9 +23,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-[12.5px] rounded-[8px] gap-1.5",
-  md: "h-9 px-3.5 text-[13px] rounded-[8px] gap-1.5",
-  lg: "h-10 px-4 text-[13.5px] rounded-[8px] gap-2",
+  sm: "h-8 px-3 text-body rounded-[8px] gap-1.5",
+  md: "h-9 px-3.5 text-body rounded-[8px] gap-1.5",
+  lg: "h-10 px-4 text-body rounded-[8px] gap-2",
 };
 
 export interface ButtonProps
@@ -58,7 +58,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export const inputClassName =
-  "h-10 w-full rounded-[8px] border border-border-input bg-surface px-3 text-[13.5px] text-text-primary placeholder:text-text-secondary/70 transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50 disabled:cursor-not-allowed disabled:opacity-60";
+  "h-10 w-full rounded-[8px] border border-border-input bg-surface px-3 text-body text-text-primary placeholder:text-text-secondary/70 transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const labelClassName =
-  "mb-1.5 block text-[12.5px] font-medium text-text-primary";
+  "mb-1.5 block text-body font-medium text-text-primary";

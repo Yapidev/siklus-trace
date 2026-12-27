@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SIKLUS-TRACE — Platform Ketertelusuran Material Ekonomi Sirkular Digital",
+  title: "SIKLUS-TRACE: Platform Ketertelusuran Material Ekonomi Sirkular Digital",
   description:
     "Sistem Digital Material Passport berbasis SHA-256, audit deteksi manipulasi data, dashboard rantai pasok hijau, dan smart matching B2B untuk TPS3R dan industri daur ulang.",
 };

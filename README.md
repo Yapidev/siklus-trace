@@ -43,10 +43,12 @@ Terkumpul → Terpilah → Terverifikasi → Dikirim → Diterima Industri
 
 - **Next.js 16** (App Router, Route Handlers) + **React 19** + **TypeScript**
 - **Tailwind CSS 4**
-- **Web Crypto API** (`crypto.subtle.digest`) untuk SHA-256 — berjalan identik di browser dan Node.js 20+
+- **Web Crypto API** (`crypto.subtle.digest`) untuk SHA-256, berjalan identik di browser dan Node.js 20+
 - **Supabase PostgreSQL** (opsional) via `@supabase/supabase-js`
 - **Leaflet** + OpenStreetMap untuk peta rantai pasok
 - **qrcode**, **jsPDF** + **jspdf-autotable**, **Sonner** (toast), **lucide-react** (ikon)
+
+> Arah desain (karakter, warna, skala tipografi, motif segel hash) ada di [DESIGN.md](DESIGN.md). Baca sebelum mengubah UI.
 
 > ⚠️ Versi Next.js ini memiliki perubahan API dibanding versi lama. Lihat [AGENTS.md](AGENTS.md) dan dokumentasi di `node_modules/next/dist/docs/` sebelum mengubah kode.
 
@@ -118,11 +120,11 @@ public/samples/                  # Label/ilustrasi SVG per material
 
 ## Skema Data
 
-1. `waste_units` — `id`, `name`, `unit_type`, `city`, `lat`, `lng`, `pic_contact`
-2. `material_batches` — `batch_id`, `unit_id`, `material_type`, `grade`, `weight_kg`, `photo_url`, `status`, `created_at`
-3. `passport_events` — `event_id`, `batch_id`, `actor_role`, `action_type`, `timestamp`, `prev_hash`, `current_hash`
-4. `buyer_demands` — `demand_id`, `industry_id`, `material_type`, `min_grade`, `target_weight_kg`, `max_price_per_kg`
-5. `match_transactions` — `match_id`, `batch_id`, `demand_id`, `match_score`, `agreed_price`, `verified_at`
+1. `waste_units`: `id`, `name`, `unit_type`, `city`, `lat`, `lng`, `pic_contact`
+2. `material_batches`: `batch_id`, `unit_id`, `material_type`, `grade`, `weight_kg`, `photo_url`, `status`, `created_at`
+3. `passport_events`: `event_id`, `batch_id`, `actor_role`, `action_type`, `timestamp`, `prev_hash`, `current_hash`
+4. `buyer_demands`: `demand_id`, `industry_id`, `material_type`, `min_grade`, `target_weight_kg`, `max_price_per_kg`
+5. `match_transactions`: `match_id`, `batch_id`, `demand_id`, `match_score`, `agreed_price`, `verified_at`
 
 ## Rantai Hash SHA-256
 

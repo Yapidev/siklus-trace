@@ -11,7 +11,7 @@ const STATUS_STYLES: Record<BatchStatus, string> = {
 export function StatusBadge({ status }: { status: BatchStatus }) {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 text-[11.5px] leading-5 font-medium rounded-[6px] whitespace-nowrap ${STATUS_STYLES[status] ?? "bg-muted text-text-secondary"}`}
+      className={`inline-flex items-center px-2.5 py-0.5 text-caption leading-5 font-medium rounded-[6px] whitespace-nowrap ${STATUS_STYLES[status] ?? "bg-muted text-text-secondary"}`}
     >
       {status}
     </span>
@@ -20,7 +20,7 @@ export function StatusBadge({ status }: { status: BatchStatus }) {
 
 export function GradeBadge({ grade }: { grade: MaterialGrade }) {
   return (
-    <span className="inline-flex items-center justify-center px-2 py-0.5 text-[11.5px] font-semibold rounded-[6px] bg-muted text-text-primary">
+    <span className="inline-flex items-center justify-center px-2 py-0.5 text-caption font-semibold rounded-[6px] bg-muted text-text-primary">
       Grade {grade}
     </span>
   );

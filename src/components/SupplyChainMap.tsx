@@ -145,7 +145,13 @@ export function SupplyChainMap({
     };
     el.addEventListener("wheel", handleCtrlWheel, { passive: false });
 
+    // Leaflet only measures its container on window resize. Re-measure whenever the
+    // container changes size (sidebar collapse/expand), or a grey strip is left behind.
+    const resizeObserver = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+    resizeObserver.observe(el);
+
     return () => {
+      resizeObserver.disconnect();
       el.removeEventListener("wheel", handleCtrlWheel);
       map.remove();
       mapRef.current = null;

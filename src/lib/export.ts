@@ -105,7 +105,7 @@ export async function exportDashboardPdf(
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
-  doc.text("SIKLUS-TRACE — Laporan Ketertelusuran Rantai Pasok Hijau", 14, 11);
+  doc.text("SIKLUS-TRACE: Laporan Ketertelusuran Rantai Pasok Hijau", 14, 11);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.text(

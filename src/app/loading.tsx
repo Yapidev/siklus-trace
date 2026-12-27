@@ -1,6 +1,6 @@
 export default function DashboardLoading() {
   return (
-    <div className="space-y-6 animate-pulse" aria-busy="true" aria-label="Memuat Dashboard">
+    <div className="space-y-6 motion-safe:animate-pulse" aria-busy="true" aria-label="Memuat Dashboard">
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="h-8 w-72 rounded-[8px] bg-muted" />

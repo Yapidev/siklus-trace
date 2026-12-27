@@ -1,6 +1,6 @@
 export default function PassportLoading() {
   return (
-    <div className="space-y-6 animate-pulse" aria-busy="true" aria-label="Memuat Paspor Material">
+    <div className="space-y-6 motion-safe:animate-pulse" aria-busy="true" aria-label="Memuat Paspor Material">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="h-8 w-80 max-w-full rounded-[8px] bg-muted" />
         <div className="h-9 w-full sm:w-64 rounded-[8px] bg-muted" />

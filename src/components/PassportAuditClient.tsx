@@ -25,7 +25,7 @@ const QrCodeDisplay = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="h-[156px] w-[156px] animate-pulse rounded-[12px] border border-border-subtle bg-muted"
+        className="h-[156px] w-[156px] motion-safe:animate-pulse rounded-[12px] border border-border-subtle bg-muted"
         aria-label="Memuat QR Code"
       />
     ),
@@ -33,6 +33,7 @@ const QrCodeDisplay = dynamic(
 );
 import { Button, inputClassName } from "./ui/button";
 import { CardHeader, ModernCard } from "./ui/card";
+import { HashSeal } from "./HashSeal";
 import { verifyBatchChain } from "@/lib/crypto";
 import { formatNumberID, formatTimestampID } from "@/lib/format";
 import {
@@ -125,7 +126,7 @@ export function PassportAuditClient({
       setVerification(clientReport);
       setLastAuditNote(
         clientReport.is_valid
-          ? `Verifikasi Web Crypto API selesai (${clientReport.duration_ms} ms) — seluruh ${clientReport.total_events} hash SHA-256 cocok.`
+          ? `Verifikasi Web Crypto API selesai (${clientReport.duration_ms} ms). Seluruh ${clientReport.total_events} hash SHA-256 cocok.`
           : `Audit Web Crypto API menemukan ketidakcocokan pada blok #${(clientReport.first_broken_index ?? 0) + 1} (${clientReport.duration_ms} ms).`
       );
       if (clientReport.is_valid) {
@@ -179,9 +180,9 @@ export function PassportAuditClient({
       }));
       setVerification(clientReport);
       setLastAuditNote(
-        `1 karakter data diubah tanpa memperbarui hash — terdeteksi dalam ${clientReport.duration_ms} ms.`
+        `1 karakter data diubah tanpa memperbarui hash, terdeteksi dalam ${clientReport.duration_ms} ms.`
       );
-      toast.error("Simulasi Tamper aktif — hash tidak cocok!", {
+      toast.error("Simulasi tamper aktif: hash tidak cocok", {
         description: `Manipulasi 1 karakter terdeteksi dalam ${clientReport.duration_ms} ms.`,
       });
       window.dispatchEvent(new CustomEvent("siklus:data-updated"));
@@ -226,7 +227,7 @@ export function PassportAuditClient({
       }));
       setVerification(clientReport);
       setLastAuditNote(
-        `Data asli dipulihkan — seluruh ${clientReport.total_events} blok kembali valid (${clientReport.duration_ms} ms).`
+        `Data asli dipulihkan. Seluruh ${clientReport.total_events} blok kembali valid (${clientReport.duration_ms} ms).`
       );
       toast.success("Data asli dipulihkan", {
         description: `Seluruh ${clientReport.total_events} blok SHA-256 kembali valid (${clientReport.duration_ms} ms).`,
@@ -300,7 +301,7 @@ export function PassportAuditClient({
     <div className="space-y-6">
       {/* Header + Batch Switcher */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <h1 className="text-[22px] sm:text-[24px] leading-tight font-bold tracking-[-0.02em] text-text-primary">
+        <h1 className="text-heading sm:text-display leading-tight font-bold tracking-[-0.02em] text-text-primary">
           Traceability &amp; Tamper Detection Test
         </h1>
 
@@ -310,7 +311,7 @@ export function PassportAuditClient({
         >
           <label
             htmlFor="batch-switcher"
-            className="text-[12.5px] font-medium text-text-secondary whitespace-nowrap"
+            className="text-body font-medium text-text-secondary whitespace-nowrap"
           >
             Pilih Batch:
           </label>
@@ -318,7 +319,7 @@ export function PassportAuditClient({
             id="batch-switcher"
             value={data.batch.batch_id}
             onChange={(e) => router.push(`/passport/${e.target.value}`)}
-            className="h-9 w-full sm:w-auto sm:min-w-[260px] border border-border-input text-[13px] font-medium text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
+            className="h-9 w-full sm:w-auto sm:min-w-[260px] border border-border-input text-body font-medium text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
           >
             {data.all_batches.map((item) => (
               <option key={item.batch_id} value={item.batch_id}>
@@ -354,7 +355,7 @@ export function PassportAuditClient({
           <div className="flex-1 min-w-0 space-y-1">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2
-                className={`text-[15.5px] font-semibold ${
+                className={`text-title font-semibold ${
                   isChainValid ? "text-success-ink" : "text-error-ink"
                 }`}
               >
@@ -362,12 +363,12 @@ export function PassportAuditClient({
                   ? "Rantai Integritas Terverifikasi"
                   : "Manipulasi Data Terdeteksi"}
               </h2>
-              <span className="text-[12px] tabular-nums text-text-secondary">
+              <span className="text-caption tabular-nums text-text-secondary">
                 {verification.duration_ms} ms · Web Crypto SHA-256
               </span>
             </div>
             <p
-              className={`text-[13px] ${
+              className={`text-body ${
                 isChainValid ? "text-success-ink/90" : "text-error-ink/90"
               }`}
             >
@@ -375,7 +376,7 @@ export function PassportAuditClient({
             </p>
 
             {data.tamper ? (
-              <div className="mt-2 rounded-[8px] border border-error/25 bg-surface p-3 text-[12.5px] text-text-primary space-y-1.5">
+              <div className="mt-2 rounded-[8px] border border-error/25 bg-surface p-3 text-body text-text-primary space-y-1.5">
                 <div className="flex items-center gap-1.5 font-semibold text-error-ink">
                   <AlertOctagon className="h-3.5 w-3.5 shrink-0" />
                   Perubahan 1 karakter pada {data.tamper.target_id} ({data.tamper.field}):
@@ -393,7 +394,7 @@ export function PassportAuditClient({
             ) : null}
 
             {lastAuditNote ? (
-              <p role="status" className="pt-0.5 text-[12px] text-text-primary">
+              <p role="status" className="pt-0.5 text-caption text-text-primary">
                 {lastAuditNote}
               </p>
             ) : null}
@@ -449,7 +450,7 @@ export function PassportAuditClient({
           </div>
 
           {!data.tamper ? (
-            <div className="flex flex-wrap items-center gap-3 text-[12px] text-text-secondary">
+            <div className="flex flex-wrap items-center gap-3 text-caption text-text-secondary">
               <label className="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
                   type="radio"
@@ -475,7 +476,7 @@ export function PassportAuditClient({
         </div>
 
         {actionError ? (
-          <div className="rounded-[8px] bg-surface p-3 text-[12.5px] font-medium text-error-ink">
+          <div className="rounded-[8px] bg-surface p-3 text-body font-medium text-error-ink">
             {actionError}
           </div>
         ) : null}
@@ -498,21 +499,21 @@ export function PassportAuditClient({
 
             <div className="flex-1 min-w-0 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[20px] font-bold tabular-nums text-text-primary">
+                <span className="text-heading font-bold tabular-nums text-text-primary">
                   {data.batch.batch_id}
                 </span>
                 <GradeBadge grade={data.batch.grade} />
                 <StatusBadge status={data.batch.status} />
               </div>
 
-              <div className="text-[13.5px] font-medium text-text-primary">
+              <div className="text-body font-medium text-text-primary">
                 {data.unit?.name ?? data.batch.unit_id}{" "}
                 <span className="font-normal text-text-secondary">
                   ({data.unit?.unit_type} · {data.unit?.city})
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-text-secondary">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-text-secondary">
                 {data.unit ? (
                   <span className="inline-flex items-center gap-1 tabular-nums">
                     <MapPin className="h-3.5 w-3.5 text-primary" />
@@ -530,8 +531,8 @@ export function PassportAuditClient({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="rounded-[8px] border border-border-subtle bg-hover/70 p-3">
-              <div className="text-[11.5px] text-text-secondary">Material</div>
-              <div className="mt-0.5 text-[15px] font-semibold text-text-primary">
+              <div className="text-caption text-text-secondary">Material</div>
+              <div className="mt-0.5 text-title font-semibold text-text-primary">
                 {data.batch.material_type}
               </div>
             </div>
@@ -542,11 +543,11 @@ export function PassportAuditClient({
                   : "border-border-subtle bg-hover/70"
               }`}
             >
-              <div className="text-[11.5px] text-text-secondary">
+              <div className="text-caption text-text-secondary">
                 Berat Tercatat
               </div>
               <div
-                className={`mt-0.5 text-[15px] font-semibold tabular-nums ${
+                className={`mt-0.5 text-title font-semibold tabular-nums ${
                   data.tamper?.field === "weight_kg"
                     ? "text-error-ink"
                     : "text-text-primary"
@@ -556,18 +557,18 @@ export function PassportAuditClient({
               </div>
             </div>
             <div className="rounded-[8px] border border-border-subtle bg-hover/70 p-3">
-              <div className="text-[11.5px] text-text-secondary">
+              <div className="text-caption text-text-secondary">
                 Reduksi CO2e
               </div>
-              <div className="mt-0.5 text-[15px] font-semibold tabular-nums text-primary-ink">
+              <div className="mt-0.5 text-title font-semibold tabular-nums text-primary-ink">
                 {formatNumberID(data.co2e_saved_ton, 2)} ton
               </div>
             </div>
             <div className="rounded-[8px] border border-border-subtle bg-hover/70 p-3">
-              <div className="text-[11.5px] text-text-secondary">
+              <div className="text-caption text-text-secondary">
                 Tahap Tercatat
               </div>
-              <div className="mt-0.5 text-[15px] font-semibold tabular-nums text-text-primary">
+              <div className="mt-0.5 text-title font-semibold tabular-nums text-text-primary">
                 {data.events.length} / 5
               </div>
             </div>
@@ -592,7 +593,7 @@ export function PassportAuditClient({
             data.transactions.length > 0 ? (
               <Link
                 href="/matching"
-                className="text-[12.5px] font-medium text-primary-ink hover:underline"
+                className="text-body font-medium text-primary-ink hover:underline"
               >
                 Transaksi {data.transactions[0].match_id} →
               </Link>
@@ -619,17 +620,17 @@ export function PassportAuditClient({
                     : "border-border-subtle bg-hover/50 text-text-secondary"
                 }`}
               >
-                <div className="flex items-center justify-between text-[11.5px] font-medium">
+                <div className="flex items-center justify-between text-caption font-medium">
                   <span>Tahap {idx + 1}</span>
                   {completed ? (
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
                   ) : null}
                 </div>
-                <div className="text-[13.5px] font-semibold leading-tight">
+                <div className="text-body font-semibold leading-tight">
                   {status}
                 </div>
                 <div
-                  className={`truncate text-[11px] ${
+                  className={`truncate text-caption ${
                     completed
                       ? isCurrent
                         ? "text-white/85"
@@ -639,6 +640,13 @@ export function PassportAuditClient({
                 >
                   {eventForStage ? eventForStage.actor_role : "Belum tercatat"}
                 </div>
+                {eventForStage ? (
+                  <HashSeal
+                    hash={eventForStage.current_hash}
+                    tone={isCurrent ? "inverse" : "neutral"}
+                    className="mt-1"
+                  />
+                ) : null}
               </li>
             );
           })}
@@ -646,7 +654,7 @@ export function PassportAuditClient({
 
         {nextStatus ? (
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-t border-border-subtle pt-4">
-            <span className="text-[12.5px] text-text-secondary">
+            <span className="text-body text-text-secondary">
               Catat event tahap berikutnya:{" "}
               <strong className="text-text-primary">{nextStatus}</strong>
             </span>
@@ -657,7 +665,7 @@ export function PassportAuditClient({
                 onChange={(e) => setNextActorRole(e.target.value)}
                 placeholder={`Aktor (default tahap ${nextStatus})`}
                 disabled={Boolean(data.tamper)}
-                className={`${inputClassName} h-9 w-60 text-[12.5px]`}
+                className={`${inputClassName} h-9 w-60 text-body`}
               />
               <Button
                 variant="primary"
@@ -681,7 +689,7 @@ export function PassportAuditClient({
           title="Rantai Hash Kriptografis (prev_hash → current_hash)"
           className="mb-0"
           action={
-            <span className="text-[12.5px] text-text-secondary">
+            <span className="text-body text-text-secondary">
               {verification.events.length} event
             </span>
           }
@@ -705,12 +713,12 @@ export function PassportAuditClient({
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                  <div className="flex flex-wrap items-center gap-2 text-body">
                     <span className="font-semibold text-text-primary">
                       #{index + 1} {isGenesis ? "Genesis" : ""}
                     </span>
                     <StatusBadge status={ev.action_type} />
-                    <span className="text-[12px] tabular-nums text-text-secondary">
+                    <span className="text-caption tabular-nums text-text-secondary">
                       {ev.event_id}
                     </span>
                     <span className="text-text-secondary">·</span>
@@ -725,7 +733,7 @@ export function PassportAuditClient({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-[12px]">
+                  <div className="flex items-center gap-3 text-caption">
                     <span className="tabular-nums text-text-secondary">
                       {formatTimestampID(ev.timestamp)}
                     </span>
@@ -747,7 +755,7 @@ export function PassportAuditClient({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2 font-mono text-[11px]">
+                <div className="grid grid-cols-1 gap-2 font-mono text-caption">
                   <div className="rounded-[6px] border border-border-subtle bg-hover/60 px-3 py-2">
                     <span className="text-text-secondary">prev_hash: </span>
                     <span className="break-all text-text-secondary">
@@ -757,7 +765,7 @@ export function PassportAuditClient({
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
                     <div className="rounded-[6px] border border-border-subtle bg-surface px-3 py-2">
-                      <div className="text-[10px] uppercase tracking-wider text-text-secondary">
+                      <div className="text-caption font-medium text-text-secondary">
                         current_hash (tersimpan)
                       </div>
                       <div className="mt-0.5 break-all text-text-primary">
@@ -773,7 +781,7 @@ export function PassportAuditClient({
                       }`}
                     >
                       <div
-                        className={`text-[10px] uppercase tracking-wider ${
+                        className={`text-caption font-medium ${
                           ev.hash_valid
                             ? "text-text-secondary"
                             : "font-semibold text-error-ink"
@@ -794,12 +802,12 @@ export function PassportAuditClient({
                   </div>
                 </div>
 
-                <details className="group text-[12px]">
+                <details className="group text-caption">
                   <summary className="inline-flex cursor-pointer items-center gap-1 text-text-secondary hover:text-text-primary select-none list-none">
                     <ChevronRight className="h-3.5 w-3.5 transition-transform duration-150 group-open:rotate-90" />
                     Payload input SHA-256
                   </summary>
-                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-[6px] border border-border-subtle bg-hover p-2.5 font-mono text-[11px] text-text-primary">
+                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-[6px] border border-border-subtle bg-hover p-2.5 font-mono text-caption text-text-primary">
                     {ev.payload_snapshot}
                   </pre>
                 </details>

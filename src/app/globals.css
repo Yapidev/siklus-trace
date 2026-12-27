@@ -10,7 +10,7 @@
   --border-subtle: #e3ebe6;
   --border-input: #d2ddd6;
 
-  /* Modernize Green Palette — restrained & high-clarity */
+  /* SIKLUS green: one primary, used for actions and verified states (see DESIGN.md) */
   --primary: #15803d;
   --primary-hover: #166534;
   --primary-soft: #eaf6ee;
@@ -52,8 +52,9 @@
   --border-subtle: #27362d;
   --border-input: #34473c;
 
-  --primary: #16a34a;
-  --primary-hover: #15803d;
+  /* #15803d keeps white text at 5.0:1 (AA); #16a34a was 3.3:1 */
+  --primary: #15803d;
+  --primary-hover: #166534;
   --primary-soft: #163322;
   --primary-ink: #86efac;
 
@@ -86,6 +87,18 @@
 @theme inline {
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale: six steps only (see DESIGN.md). No half-pixel sizes. */
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-title: 16px;
+  --text-title--line-height: 24px;
+  --text-heading: 20px;
+  --text-heading--line-height: 28px;
+  --text-display: 28px;
+  --text-display--line-height: 34px;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -141,7 +154,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Modernize outlined input/select active focus — crisp flush solid border (no offset gap) */
+/* Input/select focus: flush solid border, no offset gap */
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus-visible,
 select:focus,

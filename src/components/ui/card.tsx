@@ -28,11 +28,11 @@ export function CardHeader({
       className={`mb-5 flex flex-wrap items-center justify-between gap-3 ${className}`}
     >
       <div className="min-w-0">
-        <h2 className="text-[16px] leading-[24px] font-semibold tracking-[-0.01em] text-text-primary">
+        <h2 className="text-title leading-[24px] font-semibold tracking-[-0.01em] text-text-primary">
           {title}
         </h2>
         {subtitle ? (
-          <p className="mt-0.5 text-[12.5px] leading-[18px] text-text-secondary">
+          <p className="mt-0.5 text-body leading-[18px] text-text-secondary">
             {subtitle}
           </p>
         ) : null}

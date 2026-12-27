@@ -7,7 +7,6 @@ import {
   Compass,
   GitCompareArrows,
   LayoutDashboard,
-  Leaf,
   Menu,
   Moon,
   PanelLeftClose,
@@ -19,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
+import { BrandMark } from "./BrandMark";
 import { GUIDE_STEPS, GuidedTour } from "./GuidedTour";
 import { ConfirmDialog } from "./ui/confirm-dialog";
 
@@ -178,35 +178,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const sidebarContent = (isMobile = false) => {
     const collapsed = sidebarCollapsed && !isMobile;
+    // Rail geometry: the desktop rail is 74px. Every row keeps its icon at the same x in both
+    // states (centered in the rail), and text only fades and gets clipped by the rail, so
+    // nothing jumps while the width animates.
+    const fade = `whitespace-nowrap transition-opacity duration-150 ${
+      collapsed ? "opacity-0" : "opacity-100 delay-75"
+    }`;
 
     return (
       <div className="flex h-full flex-col bg-surface">
         {/* Sidebar Brand + Collapse/Expand Toggle */}
-        <div
-          className={`flex h-[64px] shrink-0 items-center border-b border-border-subtle ${
-            collapsed ? "justify-center px-2" : "justify-between px-4"
-          }`}
-        >
-          {!collapsed ? (
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 overflow-hidden"
-              onClick={() => isMobile && setMobileOpen(false)}
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-primary text-white">
-                <Leaf className="h-[17px] w-[17px]" strokeWidth={2} />
-              </span>
-              <span className="text-[15.5px] font-bold tracking-[-0.02em] text-text-primary whitespace-nowrap">
-                SIKLUS-TRACE
-              </span>
-            </Link>
-          ) : null}
+        <div className="relative flex h-[64px] shrink-0 items-center border-b border-border-subtle px-[21px]">
+          <Link
+            href="/"
+            aria-hidden={collapsed || undefined}
+            tabIndex={collapsed ? -1 : undefined}
+            className={`flex items-center gap-2.5 overflow-hidden ${fade} ${
+              collapsed ? "pointer-events-none" : ""
+            }`}
+            onClick={() => isMobile && setMobileOpen(false)}
+          >
+            <BrandMark size={32} />
+            <span className="text-title font-bold tracking-[-0.02em] text-text-primary">
+              SIKLUS-TRACE
+            </span>
+          </Link>
 
           {isMobile ? (
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="modern-focus flex h-8 w-8 items-center justify-center rounded-[8px] text-text-secondary hover:bg-hover hover:text-text-primary cursor-pointer"
+              className="modern-focus absolute right-4 flex h-8 w-8 items-center justify-center rounded-[8px] text-text-secondary hover:bg-hover hover:text-text-primary cursor-pointer"
               aria-label="Tutup menu"
             >
               <X className="h-5 w-5" />
@@ -225,8 +227,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onFocus={(e) => collapsed && showTooltip(e, "Lebarkan sidebar")}
               onBlur={hideTooltip}
               aria-label={collapsed ? "Lebarkan sidebar" : "Ciutkan sidebar"}
+              aria-expanded={!collapsed}
               title={collapsed ? "Lebarkan sidebar" : "Ciutkan sidebar"}
-              className="modern-focus flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-text-secondary hover:bg-hover hover:text-text-primary cursor-pointer"
+              // Anchored to the right edge, so it rides the animating width and ends centered
+              className={`modern-focus absolute flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-text-secondary hover:bg-hover hover:text-text-primary cursor-pointer motion-safe:transition-[right] motion-safe:duration-200 motion-safe:ease-out ${
+                collapsed ? "right-[21px]" : "right-4"
+              }`}
             >
               {collapsed ? (
                 <PanelLeftOpen className="h-[18px] w-[18px]" strokeWidth={1.85} />
@@ -238,14 +244,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Navigation */}
-        <nav onScroll={hideTooltip} className="flex-1 overflow-y-auto px-3 py-3">
+        <nav
+          onScroll={hideTooltip}
+          className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3"
+        >
           {NAV_GROUPS.map((group) => (
             <div key={group.heading} className="mt-4 first:mt-1">
-              {!collapsed && (
-                <div className="mb-1.5 px-3 text-[11px] leading-4 font-semibold tracking-[0.05em] text-text-secondary uppercase">
-                  {group.heading}
-                </div>
-              )}
+              {/* Kept mounted when collapsed so the rows below do not move vertically */}
+              <div
+                aria-hidden={collapsed || undefined}
+                className={`mb-1.5 px-4 text-caption font-semibold text-text-secondary ${fade}`}
+              >
+                {group.heading}
+              </div>
               <ul className="space-y-1">
                 {group.items.map((item) => {
                   const active = item.match(pathname);
@@ -266,9 +277,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         onFocus={(e) => !isMobile && showTooltip(e, item.label)}
                         onBlur={hideTooltip}
                         aria-label={collapsed ? item.label : undefined}
-                        className={`modern-focus relative flex min-h-[42px] items-center rounded-[8px] px-3 text-[13.5px] font-medium transition-colors ${
-                          collapsed ? "justify-center px-0" : "gap-3"
-                        } ${
+                        className={`modern-focus relative flex min-h-[42px] items-center gap-3 overflow-hidden rounded-[8px] px-4 text-body font-medium transition-colors ${
                           active
                             ? "bg-primary text-white"
                             : "text-text-primary hover:bg-hover hover:text-primary-ink"
@@ -284,12 +293,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           }`}
                           strokeWidth={1.85}
                         />
-                        {!collapsed && (
-                          <span className="flex-1 truncate">{item.label}</span>
-                        )}
-                        {!collapsed && isGuideTarget ? (
+                        <span className={fade}>{item.label}</span>
+                        {isGuideTarget ? (
                           <span
-                            className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                            className={`ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-caption font-semibold ${fade} ${
                               active
                                 ? "bg-white/20 text-white"
                                 : "bg-primary-soft text-primary-ink"
@@ -307,113 +314,67 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
 
-        {/* Sidebar Footer: Guide + Theme Switcher + Seed Reset */}
-        <div className="shrink-0 border-t border-border-subtle p-3 space-y-2">
-          {!collapsed ? (
-            <>
-              <button
-                type="button"
-                onClick={openGuide}
-                className={`modern-focus flex h-9 w-full items-center gap-2.5 rounded-[8px] px-3 text-[12.5px] font-medium transition-colors cursor-pointer ${
-                  guideOpen
-                    ? "bg-primary-soft text-primary-ink"
-                    : "text-primary-ink bg-primary-soft/65 hover:bg-primary-soft"
-                }`}
-              >
-                <Compass className="h-4 w-4 shrink-0" strokeWidth={1.95} />
-                <span>Panduan Penggunaan</span>
-              </button>
+        {/* Sidebar Footer: Guide + Theme Switcher + Seed Reset (same rows in both states) */}
+        <div className="shrink-0 overflow-x-hidden border-t border-border-subtle p-3 space-y-2">
+          <button
+            type="button"
+            onClick={openGuide}
+            onMouseEnter={(e) => showTooltip(e, "Panduan Penggunaan")}
+            onMouseLeave={hideTooltip}
+            onFocus={(e) => showTooltip(e, "Panduan Penggunaan")}
+            onBlur={hideTooltip}
+            aria-label={collapsed ? "Panduan Penggunaan" : undefined}
+            className={`modern-focus flex h-9 w-full items-center gap-2.5 overflow-hidden rounded-[8px] px-4 text-body font-medium transition-colors cursor-pointer ${
+              guideOpen
+                ? "bg-primary-soft text-primary-ink"
+                : "text-primary-ink bg-primary-soft/65 hover:bg-primary-soft"
+            }`}
+          >
+            <Compass className="h-[18px] w-[18px] shrink-0" strokeWidth={1.95} />
+            <span className={fade}>Panduan Penggunaan</span>
+          </button>
 
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="modern-focus flex h-9 w-full items-center justify-between rounded-[8px] px-3 text-[12.5px] font-medium text-text-primary hover:bg-hover transition-colors cursor-pointer"
-              >
-                <span className="flex items-center gap-2.5">
-                  {darkMode ? (
-                    <Sun
-                      className="h-4 w-4 text-text-secondary"
-                      strokeWidth={1.85}
-                    />
-                  ) : (
-                    <Moon
-                      className="h-4 w-4 text-text-secondary"
-                      strokeWidth={1.85}
-                    />
-                  )}
-                  <span>{darkMode ? "Mode Terang" : "Mode Gelap"}</span>
-                </span>
-                <span className="text-[11.5px] text-text-secondary">
-                  {darkMode ? "Dark" : "Light"}
-                </span>
-              </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            onMouseEnter={(e) =>
+              showTooltip(e, darkMode ? "Mode Terang" : "Mode Gelap")
+            }
+            onMouseLeave={hideTooltip}
+            onFocus={(e) =>
+              showTooltip(e, darkMode ? "Mode Terang" : "Mode Gelap")
+            }
+            onBlur={hideTooltip}
+            aria-label={collapsed ? (darkMode ? "Mode Terang" : "Mode Gelap") : undefined}
+            className="modern-focus flex h-9 w-full items-center gap-2.5 overflow-hidden rounded-[8px] px-4 text-body font-medium text-text-primary hover:bg-hover transition-colors cursor-pointer"
+          >
+            {darkMode ? (
+              <Sun className="h-[18px] w-[18px] shrink-0 text-text-secondary" strokeWidth={1.85} />
+            ) : (
+              <Moon className="h-[18px] w-[18px] shrink-0 text-text-secondary" strokeWidth={1.85} />
+            )}
+            <span className={fade}>{darkMode ? "Mode Terang" : "Mode Gelap"}</span>
+            <span className={`ml-auto shrink-0 text-caption text-text-secondary ${fade}`}>
+              {darkMode ? "Dark" : "Light"}
+            </span>
+          </button>
 
-              <button
-                type="button"
-                onClick={() => setConfirmReset(true)}
-                className="modern-focus flex h-9 w-full items-center gap-2.5 rounded-[8px] px-3 text-[12.5px] font-medium text-text-secondary hover:bg-hover hover:text-text-primary transition-colors cursor-pointer"
-              >
-                <RotateCcw className="h-4 w-4 shrink-0" strokeWidth={1.85} />
-                <span>Reset Data Seed</span>
-              </button>
-            </>
-          ) : (
-            <div className="flex flex-col items-center gap-1.5">
-              <button
-                type="button"
-                onClick={openGuide}
-                onMouseEnter={(e) => showTooltip(e, "Panduan Penggunaan")}
-                onMouseLeave={hideTooltip}
-                onFocus={(e) => showTooltip(e, "Panduan Penggunaan")}
-                onBlur={hideTooltip}
-                aria-label="Panduan Penggunaan"
-                className={`modern-focus flex h-9 w-9 items-center justify-center rounded-[8px] transition-colors cursor-pointer ${
-                  guideOpen
-                    ? "bg-primary text-white"
-                    : "bg-primary-soft text-primary-ink hover:brightness-95"
-                }`}
-              >
-                <Compass className="h-[18px] w-[18px]" strokeWidth={1.95} />
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                onMouseEnter={(e) =>
-                  showTooltip(e, darkMode ? "Mode Terang" : "Mode Gelap")
-                }
-                onMouseLeave={hideTooltip}
-                onFocus={(e) =>
-                  showTooltip(e, darkMode ? "Mode Terang" : "Mode Gelap")
-                }
-                onBlur={hideTooltip}
-                aria-label={darkMode ? "Mode Terang" : "Mode Gelap"}
-                className="modern-focus flex h-9 w-9 items-center justify-center rounded-[8px] text-text-secondary hover:bg-hover hover:text-text-primary cursor-pointer"
-              >
-                {darkMode ? (
-                  <Sun className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                ) : (
-                  <Moon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  hideTooltip();
-                  setConfirmReset(true);
-                }}
-                onMouseEnter={(e) => showTooltip(e, "Reset Data Seed")}
-                onMouseLeave={hideTooltip}
-                onFocus={(e) => showTooltip(e, "Reset Data Seed")}
-                onBlur={hideTooltip}
-                aria-label="Reset Data Seed"
-                className="modern-focus flex h-9 w-9 items-center justify-center rounded-[8px] text-text-secondary hover:bg-hover hover:text-text-primary cursor-pointer"
-              >
-                <RotateCcw className="h-[17px] w-[17px]" strokeWidth={1.85} />
-              </button>
-            </div>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              hideTooltip();
+              setConfirmReset(true);
+            }}
+            onMouseEnter={(e) => showTooltip(e, "Reset Data Seed")}
+            onMouseLeave={hideTooltip}
+            onFocus={(e) => showTooltip(e, "Reset Data Seed")}
+            onBlur={hideTooltip}
+            aria-label={collapsed ? "Reset Data Seed" : undefined}
+            className="modern-focus flex h-9 w-full items-center gap-2.5 overflow-hidden rounded-[8px] px-4 text-body font-medium text-text-secondary hover:bg-hover hover:text-text-primary transition-colors cursor-pointer"
+          >
+            <RotateCcw className="h-[18px] w-[18px] shrink-0" strokeWidth={1.85} />
+            <span className={fade}>Reset Data Seed</span>
+          </button>
         </div>
       </div>
     );
@@ -423,7 +384,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-canvas">
       {/* Desktop Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden transition-[width] duration-200 lg:block ${
+        className={`fixed inset-y-0 left-0 z-30 hidden overflow-hidden motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out lg:block ${
           sidebarCollapsed ? "w-[74px]" : "w-[256px]"
         }`}
         style={{ boxShadow: "var(--sidebar-shadow)" }}
@@ -446,17 +407,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Shell (No Desktop Topbar) */}
       <div
-        className={`flex min-h-screen flex-col transition-[padding-left] duration-200 ${
+        // No transition here on purpose: animating padding re-wraps every line of the page
+        // on each frame. The content shifts once; the sidebar animates over it.
+        className={`flex min-h-screen flex-col ${
           sidebarCollapsed ? "lg:pl-[74px]" : "lg:pl-[256px]"
         }`}
       >
         {/* Compact Mobile Menu Bar Only (< lg) */}
         <div className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border-subtle bg-surface/95 px-4 backdrop-blur-sm lg:hidden">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-primary text-white">
-              <Leaf className="h-4 w-4" strokeWidth={2} />
-            </span>
-            <span className="text-[14.5px] font-bold tracking-[-0.02em] text-text-primary">
+            <BrandMark size={28} />
+            <span className="text-body font-bold tracking-[-0.02em] text-text-primary">
               SIKLUS-TRACE
             </span>
           </Link>
@@ -466,7 +427,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={openGuide}
               aria-label="Buka panduan penggunaan"
-              className="modern-focus inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-primary-soft px-2.5 text-[12px] font-semibold text-primary-ink hover:brightness-95 cursor-pointer"
+              className="modern-focus inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-primary-soft px-2.5 text-caption font-semibold text-primary-ink hover:brightness-95 cursor-pointer"
             >
               <Compass className="h-4 w-4" strokeWidth={2} />
               <span>Panduan</span>
@@ -494,7 +455,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div
           role="tooltip"
           style={{ top: tooltip.top, left: tooltip.left }}
-          className="pointer-events-none fixed z-[60] hidden -translate-y-1/2 rounded-[6px] bg-text-primary px-2.5 py-1.5 text-[12px] font-medium text-canvas shadow-md lg:block whitespace-nowrap"
+          className="pointer-events-none fixed z-[60] hidden -translate-y-1/2 rounded-[6px] bg-text-primary px-2.5 py-1.5 text-caption font-medium text-canvas shadow-md lg:block whitespace-nowrap"
         >
           {tooltip.label}
         </div>

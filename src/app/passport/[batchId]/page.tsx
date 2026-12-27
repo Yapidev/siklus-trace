@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PassportAuditClient } from "@/components/PassportAuditClient";
 import { loadPassportPageData } from "@/lib/passport-loader";
+import { ModernCard } from "@/components/ui/card";
 
 export const dynamic = "force-dynamic";
 
@@ -14,21 +15,22 @@ export default async function PassportDetailPage({
 
   if (!initialData) {
     return (
-      <div className="p-8 bg-white border border-[#D3D9D3] rounded-sm space-y-3">
-        <h1 className="text-xl font-bold text-[#0C120F]">
-          Paspor Batch Tidak Ditemukan
-        </h1>
-        <p className="text-sm text-[#3E4A43]">
-          Batch dengan ID <code className="font-mono font-semibold">{batchId}</code> tidak
-          tersedia di basis data.
+      <ModernCard className="max-w-xl space-y-3">
+        <h1 className="text-heading font-bold text-text-primary">Paspor batch tidak ditemukan</h1>
+        <p className="text-body text-text-secondary">
+          Tidak ada batch dengan ID{" "}
+          <code className="rounded-[4px] bg-muted px-1.5 py-0.5 font-mono text-caption font-semibold text-text-primary">
+            {batchId}
+          </code>
+          . Periksa kembali ID pada label QR, atau buka daftar paspor yang tersedia.
         </p>
         <Link
           href="/passport"
-          className="inline-flex px-4 py-2 text-xs font-semibold bg-[#0F5132] text-white rounded-sm"
+          className="modern-focus inline-flex h-9 items-center rounded-[8px] bg-primary px-3.5 text-body font-medium text-white hover:bg-primary-hover transition-colors"
         >
-          Kembali ke Paspor B2026-001
+          Buka daftar paspor
         </Link>
-      </div>
+      </ModernCard>
     );
   }
 

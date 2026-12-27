@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
-  Download,
+  Loader2,
   FileSpreadsheet,
   FileText,
   Handshake,
@@ -22,7 +22,7 @@ import { toast } from "sonner";
 import { GradeBadge, StatusBadge } from "./StatusBadge";
 import { Button } from "./ui/button";
 import { CardHeader, ModernCard } from "./ui/card";
-import { formatShortHash } from "@/lib/crypto";
+import { HashSeal } from "./HashSeal";
 import { exportDashboardCsv, exportDashboardPdf } from "@/lib/export";
 import {
   formatCurrencyIDR,
@@ -52,7 +52,7 @@ const SupplyChainMap = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="h-[320px] sm:h-[360px] w-full animate-pulse rounded-[10px] border border-border-subtle bg-muted"
+        className="h-[320px] sm:h-[360px] w-full motion-safe:animate-pulse rounded-[10px] border border-border-subtle bg-muted"
         aria-label="Memuat peta rantai pasok"
       />
     ),
@@ -293,7 +293,7 @@ export function DashboardClient({
     <div className="space-y-6">
       {/* Page Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <h1 className="text-[22px] sm:text-[24px] leading-tight font-bold tracking-[-0.02em] text-text-primary">
+        <h1 className="text-heading sm:text-display leading-tight font-bold tracking-[-0.02em] text-text-primary">
           Dashboard Rantai Pasok Hijau
         </h1>
 
@@ -316,7 +316,7 @@ export function DashboardClient({
             disabled={exportingPdf}
           >
             {exportingPdf ? (
-              <Download className="h-4 w-4 animate-bounce text-text-secondary" />
+              <Loader2 className="h-4 w-4 motion-safe:animate-spin text-text-secondary" aria-hidden="true" />
             ) : (
               <FileText className="h-4 w-4 text-text-secondary" strokeWidth={1.85} />
             )}
@@ -324,7 +324,7 @@ export function DashboardClient({
           </Button>
           <Link
             href="/input-batch"
-            className="modern-focus inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-primary px-3.5 text-[13px] font-medium text-white hover:bg-primary-hover transition-colors whitespace-nowrap"
+            className="modern-focus inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-primary px-3.5 text-body font-medium text-white hover:bg-primary-hover transition-colors whitespace-nowrap"
           >
             <Plus className="h-4 w-4" strokeWidth={2} />
             Input Batch
@@ -338,7 +338,7 @@ export function DashboardClient({
           role="alert"
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[10px] border border-error/25 bg-error-soft px-4 py-3 text-error-ink"
         >
-          <div className="flex items-start gap-2.5 text-[13px]">
+          <div className="flex items-start gap-2.5 text-body">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" strokeWidth={2} />
             <span>
               <strong>Manipulasi terdeteksi ({tamperedCount} batch):</strong>{" "}
@@ -348,7 +348,7 @@ export function DashboardClient({
           </div>
           <Link
             href={`/passport/${Object.keys(tampers)[0]}`}
-            className="inline-flex h-8 items-center gap-1 rounded-[7px] bg-error px-3 text-[12px] font-medium text-white hover:brightness-95 shrink-0"
+            className="inline-flex h-8 items-center gap-1 rounded-[7px] bg-error px-3 text-caption font-medium text-white hover:brightness-95 shrink-0"
           >
             Periksa
             <ArrowRight className="h-3.5 w-3.5" />
@@ -372,7 +372,7 @@ export function DashboardClient({
                   <div className="flex min-w-0 items-center gap-1.5">
                     <Link
                       href={card.href}
-                      className="modern-focus text-[12.5px] font-medium text-text-secondary after:absolute after:inset-0 after:rounded-[12px]"
+                      className="modern-focus text-body font-medium text-text-secondary after:absolute after:inset-0 after:rounded-[12px]"
                     >
                       {card.label}
                     </Link>
@@ -411,10 +411,10 @@ export function DashboardClient({
                 </div>
 
                 <div>
-                  <div className="text-[24px] leading-tight font-bold tabular-nums text-text-primary">
+                  <div className="text-display leading-tight font-bold tabular-nums text-text-primary">
                     {card.value}
                   </div>
-                  <div className="mt-1 text-[12px] leading-snug tabular-nums text-text-secondary">
+                  <div className="mt-1 text-caption leading-snug tabular-nums text-text-secondary">
                     {card.meta}
                   </div>
                 </div>
@@ -422,7 +422,7 @@ export function DashboardClient({
                 {hasTooltip && showCo2Info ? (
                   <div
                     role="tooltip"
-                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-[10px] border border-border-subtle bg-surface p-3 text-[11.5px] leading-relaxed text-text-secondary shadow-lg sm:left-auto sm:right-0 sm:w-[320px]"
+                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-[10px] border border-border-subtle bg-surface p-3 text-caption leading-relaxed text-text-secondary shadow-lg sm:left-auto sm:right-0 sm:w-[320px]"
                   >
                     <div className="mb-1 font-semibold text-text-primary">
                       Metodologi Faktor Emisi
@@ -435,7 +435,7 @@ export function DashboardClient({
           })}
         </div>
 
-        <p className="flex items-start gap-1.5 px-1 text-[11.5px] leading-relaxed text-text-secondary">
+        <p className="flex items-start gap-1.5 px-1 text-caption leading-relaxed text-text-secondary">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-ink" strokeWidth={1.9} />
           <span>
             <strong className="font-medium text-text-primary">Metodologi CO2e:</strong>{" "}
@@ -451,7 +451,7 @@ export function DashboardClient({
             <CardHeader
               title="Volume & Reduksi CO2e per Material"
               action={
-                <span className="text-[12.5px] font-medium tabular-nums text-text-secondary">
+                <span className="text-body font-medium tabular-nums text-text-secondary">
                   Total {formatNumberID(metrics.total_weight_kg, 0)} kg
                 </span>
               }
@@ -466,16 +466,16 @@ export function DashboardClient({
 
                 return (
                   <div key={item.material_type} className="space-y-1.5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13.5px]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 text-body">
                       <div className="flex items-baseline gap-2">
                         <span className="font-semibold text-text-primary">
                           {item.material_type}
                         </span>
-                        <span className="text-[12px] text-text-secondary">
+                        <span className="text-caption text-text-secondary">
                           {item.batch_count} batch
                         </span>
                       </div>
-                      <div className="flex items-baseline gap-3 text-[12.5px] tabular-nums">
+                      <div className="flex items-baseline gap-3 text-body tabular-nums">
                         <span className="font-semibold text-text-primary">
                           {formatNumberID(item.weight_kg, 0)} kg (
                           {formatNumberID(item.share_pct, 1)}%)
@@ -502,7 +502,7 @@ export function DashboardClient({
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3.5 text-[12px] text-text-secondary">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3.5 text-caption text-text-secondary">
             <span>Plastik: 1,5 tCO2e/ton (estimasi awal) · Non-plastik: 0,9 tCO2e/ton</span>
             <span>
               {metrics.storage_mode === "supabase"
@@ -519,7 +519,7 @@ export function DashboardClient({
               action={
                 <Link
                   href="/passport"
-                  className="text-[12.5px] font-medium text-primary-ink hover:underline"
+                  className="text-body font-medium text-primary-ink hover:underline"
                 >
                   Uji SHA-256 →
                 </Link>
@@ -537,16 +537,16 @@ export function DashboardClient({
                     className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-4 text-[12px] tabular-nums text-text-secondary">
+                      <span className="w-4 text-caption tabular-nums text-text-secondary">
                         {idx + 1}.
                       </span>
                       <StatusBadge status={row.status} />
                     </div>
                     <div className="text-right tabular-nums shrink-0">
-                      <span className="text-[13.5px] font-semibold text-text-primary">
+                      <span className="text-body font-semibold text-text-primary">
                         {formatNumberID(row.weight_kg, 0)} kg
                       </span>
-                      <span className="ml-2 text-[12px] text-text-secondary">
+                      <span className="ml-2 text-caption text-text-secondary">
                         {row.batch_count} batch ({share}%)
                       </span>
                     </div>
@@ -564,7 +564,7 @@ export function DashboardClient({
           <CardHeader
             title="Peta Sebaran Unit & Aliran Material"
             action={
-              <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-text-secondary">
+              <div className="flex flex-wrap items-center gap-3 text-caption text-text-secondary">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-primary" />
                   TPS3R / BSI ({units.filter((u) => u.unit_type !== "Industri Daur Ulang").length})
@@ -599,14 +599,14 @@ export function DashboardClient({
                 className="h-4 w-4 shrink-0 text-primary-ink"
                 strokeWidth={1.9}
               />
-              <h2 className="text-[14px] font-semibold text-text-primary">
+              <h2 className="text-body font-semibold text-text-primary">
                 Konteks Baseline Surabaya
               </h2>
-              <span className="inline-flex items-center rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-semibold text-primary-ink">
+              <span className="inline-flex items-center rounded-full bg-primary-soft px-2.5 py-0.5 text-caption font-semibold text-primary-ink">
                 {SURABAYA_BASELINE_SOURCE}
               </span>
             </div>
-            <span className="text-[11.5px] text-text-secondary">
+            <span className="text-caption text-text-secondary">
               Acuan ekosistem daerah · terpisah dari data batch aktif ({formatNumberID(metrics.total_tonnage, 2)} ton)
             </span>
           </div>
@@ -617,13 +617,13 @@ export function DashboardClient({
                 key={item.label}
                 className="rounded-[10px] border border-border-subtle bg-muted/45 px-3.5 py-3"
               >
-                <div className="text-[11.5px] font-medium text-text-secondary">
+                <div className="text-caption font-medium text-text-secondary">
                   {item.label}
                 </div>
-                <div className="mt-1 text-[16px] font-bold leading-snug tabular-nums text-text-primary">
+                <div className="mt-1 text-title font-bold leading-snug tabular-nums text-text-primary">
                   {item.value}
                 </div>
-                <div className="mt-0.5 text-[11.5px] tabular-nums text-text-secondary">
+                <div className="mt-0.5 text-caption tabular-nums text-text-secondary">
                   {item.detail}
                 </div>
               </div>
@@ -635,7 +635,7 @@ export function DashboardClient({
       {/* Row 3: Full-Width Batch Ledger Table */}
       <ModernCard>
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <h2 className="text-[16px] font-semibold text-text-primary">
+          <h2 className="text-title font-semibold text-text-primary">
             Buku Besar Batch Material
           </h2>
 
@@ -651,7 +651,7 @@ export function DashboardClient({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari batch / TPS3R..."
                 aria-label="Cari batch atau unit TPS3R"
-                className="h-9 w-48 rounded-[8px] border border-border-input bg-surface pl-8.5 pr-3 text-[12.5px] text-text-primary placeholder:text-text-secondary/70 transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
+                className="h-9 w-48 rounded-[8px] border border-border-input bg-surface pl-8.5 pr-3 text-body text-text-primary placeholder:text-text-secondary/70 transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
               />
             </div>
 
@@ -659,7 +659,7 @@ export function DashboardClient({
               value={materialFilter}
               onChange={(e) => setMaterialFilter(e.target.value)}
               aria-label="Filter jenis material"
-              className="h-9 border border-border-input text-[12.5px] text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
+              className="h-9 border border-border-input text-body text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
             >
               <option value="ALL">Semua Material</option>
               {materialOptions.map((m) => (
@@ -673,7 +673,7 @@ export function DashboardClient({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter status batch"
-              className="h-9 border border-border-input text-[12.5px] text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
+              className="h-9 border border-border-input text-body text-text-primary transition-[border-color,box-shadow] duration-150 hover:border-text-secondary/50"
             >
               <option value="ALL">Semua Status</option>
               {(
@@ -694,9 +694,9 @@ export function DashboardClient({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] border-collapse text-left text-[13px]">
+          <table className="w-full min-w-[780px] border-collapse text-left text-body">
             <thead>
-              <tr className="border-b border-border-subtle text-[12px] font-medium text-text-secondary">
+              <tr className="border-b border-border-subtle text-caption font-medium text-text-secondary">
                 <th className="py-2.5 pr-3">Batch ID</th>
                 <th className="py-2.5 px-3">Unit Pengumpul</th>
                 <th className="py-2.5 px-3">Material</th>
@@ -712,7 +712,7 @@ export function DashboardClient({
                 <tr>
                   <td
                     colSpan={8}
-                    className="py-10 text-center text-[13px] text-text-secondary"
+                    className="py-10 text-center text-body text-text-secondary"
                   >
                     Tidak ada batch yang cocok dengan filter.
                   </td>
@@ -736,12 +736,12 @@ export function DashboardClient({
                             {batch.batch_id}
                           </Link>
                           {isTampered ? (
-                            <span className="rounded-[4px] bg-error px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                            <span className="rounded-[4px] bg-error px-1.5 py-0.5 text-caption font-semibold text-white">
                               TAMPER
                             </span>
                           ) : null}
                         </div>
-                        <div className="text-[12px] text-text-secondary">
+                        <div className="text-caption text-text-secondary">
                           {formatDateShortID(batch.created_at)}
                         </div>
                       </td>
@@ -750,7 +750,7 @@ export function DashboardClient({
                         <div className="font-medium text-text-primary">
                           {batch.unit?.name ?? batch.unit_id}
                         </div>
-                        <div className="text-[12px] text-text-secondary">
+                        <div className="text-caption text-text-secondary">
                           {batch.unit?.city}
                         </div>
                       </td>
@@ -775,22 +775,20 @@ export function DashboardClient({
                       <td className="py-3 px-3 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <StatusBadge status={batch.status} />
-                          <span className="text-[12px] tabular-nums text-text-secondary">
+                          <span className="text-caption tabular-nums text-text-secondary">
                             {batch.events_count}/5
                           </span>
                         </div>
                       </td>
 
-                      <td className="py-3 px-3 font-mono text-[11.5px] text-text-secondary whitespace-nowrap">
-                        {batch.latest_hash
-                          ? formatShortHash(batch.latest_hash, 6, 4)
-                          : "-"}
+                      <td className="py-3 px-3 whitespace-nowrap">
+                        <HashSeal hash={batch.latest_hash} />
                       </td>
 
                       <td className="py-3 pl-3 text-right whitespace-nowrap">
                         <Link
                           href={`/passport/${batch.batch_id}`}
-                          className="text-[12.5px] font-medium text-primary-ink hover:underline"
+                          className="text-body font-medium text-primary-ink hover:underline"
                         >
                           Detail →
                         </Link>

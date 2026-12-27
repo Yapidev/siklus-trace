@@ -1,6 +1,6 @@
 export default function InputBatchLoading() {
   return (
-    <div className="space-y-6 animate-pulse" aria-busy="true" aria-label="Memuat Input Batch">
+    <div className="space-y-6 motion-safe:animate-pulse" aria-busy="true" aria-label="Memuat Input Batch">
       <div className="h-8 w-80 max-w-full rounded-[8px] bg-muted" />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
